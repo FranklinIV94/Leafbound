@@ -319,13 +319,37 @@ function drawGround(context, x, y, size, theme, tick, mapX, mapY) {
   }
 
   if (theme.id === "millhaven") {
-    context.fillStyle = withAlpha(theme.treeHi, 0.18);
-    context.fillRect(x + 3, y + 3 + ((mapX + mapY) % 3), 2, 4);
-    context.fillRect(x + 9, y + 5 + (mapY % 2), 2, 3);
-    context.fillStyle = withAlpha(theme.window, 0.1);
-    context.fillRect(x + 12, y + 2 + (mapX % 2), 1, 2);
-    context.fillStyle = withAlpha(theme.shadow, 0.12);
-    context.fillRect(x + 1, y + size - 3, size - 2, 1);
+    // ground contact line — grass grows from something
+    context.fillStyle = withAlpha(theme.floorAlt, 0.42);
+    context.fillRect(x, y + size - 3, size, 3);
+
+    // 6 deterministic blade clusters, swaying with tick
+    const seedX = mapX * 11 + mapY * 7;
+    const blades = [
+      { bx: 3,  bh: 7, tone: 0.95 },
+      { bx: 7,  bh: 5, tone: 0.7  },
+      { bx: 12, bh: 8, tone: 1.0  },
+      { bx: 17, bh: 6, tone: 0.85 },
+      { bx: 22, bh: 5, tone: 0.7  },
+      { bx: 27, bh: 7, tone: 0.95 }
+    ];
+    for (let index = 0; index < blades.length; index += 1) {
+      const blade = blades[index];
+      const sway = Math.sin(tick * 1.6 + seedX * 0.13 + index * 1.1) * 1.4;
+      const bx = x + blade.bx + ((seedX + index * 5) % 3);
+      const topY = y + size - 4 - blade.bh;
+      context.fillStyle = withAlpha(theme.treeHi, 0.55 * blade.tone);
+      context.fillRect(bx + sway, topY, 1, blade.bh);
+      context.fillRect(bx + sway + 1, topY + 1, 1, blade.bh - 1);
+    }
+
+    // a few darker accents for variation
+    context.fillStyle = withAlpha(theme.tree, 0.45);
+    context.fillRect(x + 5 + (seedX % 3), y + size - 7, 1, 3);
+    context.fillRect(x + 19 + (seedX % 2), y + size - 6, 1, 2);
+
+    context.fillStyle = withAlpha(theme.shadow, 0.18);
+    context.fillRect(x + 1, y + size - 1, size - 2, 1);
     return;
   }
 
@@ -427,15 +451,27 @@ function drawStructure(context, tile, x, y, size, theme, tick, mapX, mapY) {
       if (tile === "y") roof = mix(theme.window, theme.roof, 0.22);
       if (tile === "z") roof = mix(theme.accent, theme.roof, 0.2);
 
-      context.fillStyle = mix(theme.wall, theme.haze, 0.16);
+      const wallBase = mix(theme.wall, theme.haze, 0.16);
+      context.fillStyle = wallBase;
       context.fillRect(x, y + 4, size, size - 4);
+      // brick coursing — staggered mortar lines for concrete texture
+      context.fillStyle = withAlpha(theme.shadow, 0.22);
+      const courseOffset = (mapY % 2) * 6;
+      context.fillRect(x, y + 11, size, 1);
+      context.fillRect(x, y + 21, size, 1);
+      context.fillRect(x + 6 + courseOffset, y + 6, 1, 5);
+      context.fillRect(x + 18 - courseOffset, y + 12, 1, 9);
+      context.fillRect(x + 4 + ((mapX * 5) % 12), y + 22, 1, 6);
       context.fillStyle = roof;
       context.fillRect(x, y, size, 5);
       context.fillStyle = withAlpha(theme.window, 0.16);
       context.fillRect(x + 1, y + 1, size - 2, 1);
       context.fillStyle = withAlpha(theme.shadow, 0.28);
       context.fillRect(x, y + 5, size, 1);
-      drawTileBevel(context, x, y, size, withAlpha(theme.window, 0.24), withAlpha(theme.shadow, 0.32), 1);
+      // soft top-left bevel only — no harsh right/bottom grid lines
+      context.fillStyle = withAlpha(theme.window, 0.18);
+      context.fillRect(x, y, size, 1);
+      context.fillRect(x, y, 1, size);
 
       if (tile === "d") {
         context.fillStyle = theme.door;
@@ -455,6 +491,11 @@ function drawStructure(context, tile, x, y, size, theme, tick, mapX, mapY) {
           context.fillRect(x + 2, y + 10, size - 4, 1);
         }
       }
+      // south-face cast shadow — gives the wall perceptible depth
+      context.fillStyle = "rgba(0, 0, 0, 0.32)";
+      context.fillRect(x, y + size - 3, size, 3);
+      context.fillStyle = "rgba(0, 0, 0, 0.18)";
+      context.fillRect(x, y + size - 4, size, 1);
       return;
     }
 
@@ -553,13 +594,30 @@ function drawStructure(context, tile, x, y, size, theme, tick, mapX, mapY) {
 
     context.fillStyle = wall;
     context.fillRect(x, y + 4, size, size - 4);
+    // theme-specific brick / plank coursing for surface texture
+    if (theme.id === "saltreach") {
+      context.fillStyle = withAlpha(theme.shadow, 0.32);
+      context.fillRect(x, y + 13, size, 1);
+      context.fillRect(x, y + 23, size, 1);
+      context.fillStyle = withAlpha("#3a1c0c", 0.22);
+      context.fillRect(x + 4 + ((mapX * 7) % 18), y + 7, 1, 6);
+      context.fillRect(x + 14 - ((mapY * 5) % 8), y + 14, 1, 9);
+      context.fillRect(x + 22 + ((mapX + mapY) % 6), y + 24, 1, 5);
+    } else if (theme.id === "dunwall") {
+      context.fillStyle = withAlpha(theme.shadow, 0.4);
+      context.fillRect(x, y + 12, size, 1);
+      context.fillRect(x, y + 22, size, 1);
+    }
     context.fillStyle = roof;
     context.fillRect(x, y, size, 5);
     context.fillStyle = withAlpha(theme.shadow, 0.55);
     context.fillRect(x, y + 5, size, 1);
     context.fillStyle = withAlpha(theme.window, 0.14);
     context.fillRect(x + 1, y + 1, size - 2, 1);
-    drawTileBevel(context, x, y, size, withAlpha(theme.window, 0.18), withAlpha(theme.shadow, 0.4), 1);
+    // soft top-left highlight only — no harsh grid lines
+    context.fillStyle = withAlpha(theme.window, 0.16);
+    context.fillRect(x, y, size, 1);
+    context.fillRect(x, y, 1, size);
     if (tile === "d") {
       context.fillStyle = theme.id === "ironholt" ? theme.door : withAlpha(theme.door, 0.95);
       context.fillRect(x + 4, y + 7, size - 8, size - 7);
@@ -599,6 +657,11 @@ function drawStructure(context, tile, x, y, size, theme, tick, mapX, mapY) {
         context.fillRect(x + 2, y + 11, size - 4, 1);
       }
     }
+    // south-face cast shadow — gives the wall perceptible depth
+    context.fillStyle = "rgba(0, 0, 0, 0.34)";
+    context.fillRect(x, y + size - 3, size, 3);
+    context.fillStyle = "rgba(0, 0, 0, 0.18)";
+    context.fillRect(x, y + size - 4, size, 1);
     return;
   }
 
@@ -661,13 +724,35 @@ function drawWater(context, x, y, size, theme, tick, mapX, mapY) {
   gradient.addColorStop(1, tint(theme.water, -16));
   context.fillStyle = gradient;
   context.fillRect(x, y, size, size);
-  context.fillStyle = withAlpha(theme.waterHi, 0.85);
-  context.fillRect(x + 1, y + ((tick + mapX) % 4), size - 2, 1);
-  context.fillRect(x + 2, y + 8 + ((tick + mapY) % 3), size - 4, 1);
-  context.fillStyle = withAlpha(theme.window, 0.18);
-  context.fillRect(x + 2, y + 2, size - 7, 1);
-  context.fillStyle = withAlpha(theme.shadow, 0.18);
-  context.fillRect(x, y + size - 2, size, 1);
+
+  // Three sine wave bands sliding horizontally with per-band parallax
+  const bandSpec = [
+    { yBase: 6, speed: 1.4, amp: 1.6, alpha: 0.5 },
+    { yBase: 14, speed: 1.0, amp: 2.0, alpha: 0.42 },
+    { yBase: 22, speed: 1.7, amp: 1.4, alpha: 0.34 }
+  ];
+  for (let band = 0; band < bandSpec.length; band += 1) {
+    const spec = bandSpec[band];
+    const phase = tick * spec.speed + mapX * 0.6 + mapY * 0.4 + band * 1.7;
+    const offsetY = Math.sin(phase) * spec.amp;
+    context.fillStyle = withAlpha(theme.waterHi, spec.alpha);
+    context.fillRect(x + 1, y + spec.yBase + offsetY, size - 2, 1);
+  }
+
+  // Foam crest on top band
+  const crestPhase = tick * 1.4 + mapX * 0.6;
+  context.fillStyle = withAlpha(tint(theme.waterHi, 36), 0.55);
+  context.fillRect(x + 1, y + 5 + Math.sin(crestPhase) * 1.6, size - 2, 1);
+
+  // Specular glints — two wandering pixels
+  const glintAlpha = 0.4 + Math.sin(tick * 2 + mapX) * 0.2;
+  context.fillStyle = `rgba(255, 255, 255, ${glintAlpha * 0.55})`;
+  context.fillRect(x + 4 + ((mapX * 3 + Math.floor(tick)) % (size - 6)), y + 9, 1, 1);
+  context.fillRect(x + 8 + ((mapY * 5 + Math.floor(tick * 0.7)) % (size - 10)), y + 18, 1, 1);
+
+  // Depth darken near south edge
+  context.fillStyle = withAlpha(theme.shadow, 0.22);
+  context.fillRect(x, y + size - 2, size, 2);
 }
 
 function drawLightOverlay(context, tile, x, y, size, theme, tick) {
@@ -896,6 +981,33 @@ export function drawAtmosphere({ context, width, height, theme, timestamp }) {
   const time = timestamp * 0.00022;
   const density = theme.id === "ironholt" ? 5 : theme.id === "dunwall" ? 4 : theme.id === "graymere" ? 4 : 3;
   const cloudColor = withAlpha(theme.smog, theme.id === "ironholt" ? 0.2 : 0.12);
+
+  // Per-location vignette fog — soft edge darkening with theme-tinted color
+  const vignetteSpec = {
+    millhaven:      { color: "rgba(20, 30, 40, 0.32)",   strength: 0.8 },
+    saltreach:      { color: "rgba(14, 24, 32, 0.42)",   strength: 0.95 },
+    service_strand: { color: "rgba(30, 18, 12, 0.32)",   strength: 0.8 },
+    graymere:       { color: "rgba(18, 14, 26, 0.5)",    strength: 1.05 },
+    embermoor:      { color: "rgba(28, 12, 6, 0.36)",    strength: 0.85 },
+    dunwall:        { color: "rgba(8, 10, 14, 0.4)",     strength: 0.9 },
+    ironholt:       { color: "rgba(10, 6, 4, 0.42)",     strength: 0.9 },
+    vayne_cross:    { color: "rgba(14, 22, 26, 0.26)",   strength: 0.75 },
+    cresthaven:     { color: "rgba(220, 230, 240, 0.18)", strength: 0.7 }
+  }[theme.id];
+
+  if (vignetteSpec) {
+    const cx = width / 2;
+    const cy = height / 2;
+    const inner = Math.min(width, height) * 0.32;
+    const outer = Math.max(width, height) * 0.78 * vignetteSpec.strength;
+    const vignette = context.createRadialGradient(cx, cy, inner, cx, cy, outer);
+    vignette.addColorStop(0, "rgba(0, 0, 0, 0)");
+    vignette.addColorStop(1, vignetteSpec.color);
+    context.save();
+    context.fillStyle = vignette;
+    context.fillRect(0, 0, width, height);
+    context.restore();
+  }
 
   context.save();
   context.fillStyle = cloudColor;

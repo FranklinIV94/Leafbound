@@ -18,6 +18,154 @@ export const initialWorldState = {
   direction: "down"
 };
 
+export const TRAIL_DATA = {
+  trail_01_vayne: {
+    id: "trail_01_vayne", name: "Trail 01: Vayne Passage",
+    biome: "Coastal brush", types: ["TIDE", "VERDANT", "GALE"],
+    npc_dialogue: [
+      "The Syndicate's been running maintenance on the trail markers. That means someone's counting footprints.",
+      "Check your compass. The magnetic fields twist near the waterline."
+    ],
+    slates: [
+      { id: "bryant_01", text: "Resonance signature anomaly at grid ref 44-N. Logging for follow-up." },
+      { id: "bryant_02", text: "Tide pools are retaining temperature independent of sunlight. Biologicals avoiding the area." }
+    ]
+  },
+  trail_02_ironholt: {
+    id: "trail_02_ironholt", name: "Trail 02: Ironholt Approach",
+    biome: "Scrap yard / industrial", types: ["IRON", "VENOM", "VERDANT"],
+    npc_dialogue: [
+      "I found twenty empty resonance cores in the scrap. They're churning through them in the facility.",
+      "Don't drink the water runoff. It tastes like copper and battery acid."
+    ],
+    slates: [
+      { id: "bryant_03", text: "Scrap vibration patterns do not match standard seismic activity. They are rhythmic." },
+      { id: "bryant_04", text: "Requested clearance to the foundry sub-level. Denied. The reason given was 'structural instability'." }
+    ]
+  },
+  trail_03_verge: {
+    id: "trail_03_verge", name: "Trail 03: The Verge",
+    biome: "High grass / cliff edge", types: ["GALE", "STONE", "VERDANT"],
+    npc_dialogue: [
+      "You didn't hear the sirens last night? Three people didn't make it through Fog Marsh.",
+      "The wind always blows inland here. It never changes."
+    ],
+    slates: [
+      { id: "bryant_05", text: "Avian migration paths have shifted three miles east. They are avoiding the air column above Caldren." },
+      { id: "bryant_06", text: "Sent 44-N report to Director Vale's office. Received automated archiving response." }
+    ]
+  },
+  trail_04_shatter: {
+    id: "trail_04_shatter", name: "Trail 04: Shatter Coast",
+    biome: "Rocky beach", types: ["TIDE", "STONE", "DEEP"],
+    npc_dialogue: [
+      "More dead fish on the rocks today. No bite marks. Just dead.",
+      "The lighthouse beam flickers when you hold a charged core near it."
+    ],
+    slates: [
+      { id: "bryant_07", text: "Tidal erosion does not explain the geometric fractures in the coastal shelf." },
+      { id: "bryant_08", text: "The Syndicate's containment timeline doesn't match the data. The fractures predate their arrival." }
+    ]
+  },
+  trail_05_dredge: {
+    id: "trail_05_dredge", name: "Trail 05: Dredge Works",
+    biome: "Swamp / excavation", types: ["VENOM", "DEEP", "VERDANT"],
+    npc_dialogue: [
+      "Erick put up new gates at the checkpoint. Toll doubled since the Fracture report got suppressed.",
+      "The dredging machines pull up mud that burns to the touch."
+    ],
+    slates: [
+      { id: "bryant_09", text: "Water toxicity levels at 400% baseline. The source is not industrial runoff. It is geothermic." },
+      { id: "bryant_10", text: "Querying Director Vale's office regarding the budget for 'acoustic dampeners' at Site B." }
+    ]
+  },
+  trail_06_dredge: {
+    id: "trail_06_dredge", name: "Trail 06: Dredge Deep",
+    biome: "Toxic marsh", types: ["VENOM", "SHROUD", "DEEP"],
+    npc_dialogue: [
+      "Don't lose the path. The mud here swallowed a whole transport last month.",
+      "I swear the bubbles are whispering."
+    ],
+    slates: [
+      { id: "bryant_11", text: "They are digging deeper. Not to clear the channel, but to uncover the fissure." },
+      { id: "bryant_12", text: "I saw the manifest. They are bringing in stasis equipment. You don't need stasis for a geological event." },
+      { id: "bryant_13", text: "My access to the central server was revoked at 0400 hours." }
+    ]
+  },
+  trail_07_gray: {
+    id: "trail_07_gray", name: "Trail 07: Graywood",
+    biome: "Dead forest", types: ["SHROUD", "VERDANT", "HOLLOW"],
+    npc_dialogue: [
+      "The trees don't rot here. They just turn white.",
+      "Keep quiet. The wardens patrol this sector heavy, and they don't answer questions."
+    ],
+    slates: [
+      { id: "bryant_14", text: "Chlorophyll decay is absolute. The soil is sterile, yet the roots continue to grow." },
+      { id: "bryant_15", text: "I am being followed. Standard two-man rotation. They think I am just compiling soil samples." }
+    ]
+  },
+  trail_08_gray: {
+    id: "trail_08_gray", name: "Trail 08: Graywood Depths",
+    biome: "Dense dead forest", types: ["SHROUD", "PSYCHE", "HOLLOW"],
+    npc_dialogue: [
+      "I found a researcher's badge in the ash. No name on it. Just a bloody thumbprint.",
+      "They say the shadows detach when the sun sets."
+    ],
+    slates: [
+      { id: "bryant_16", text: "The trees are acting as a dampening field. They planted this forest to hide the frequency." },
+      { id: "bryant_17", text: "They know I saw the sub-basement. I shouldn't have submitted the clearance request." }
+    ]
+  },
+  trail_09_spindle: {
+    id: "trail_09_spindle", name: "Trail 09: The Spindle",
+    biome: "Crystal caves", types: ["STONE", "PSYCHE", "FRACTURE"],
+    npc_dialogue: [
+      "The crystals resonate when you speak. Be careful what you say.",
+      "Syndicate locked the lower caves. Said it was gas. But gas doesn't leave claw marks on the steel doors."
+    ],
+    slates: [
+      { id: "bryant_18", text: "Crystal lattice structures display impossible symmetry. They are growing in response to observation." },
+      { id: "bryant_19", text: "They have relocated Reyes. They told her it was a promotion. Her desk was cleared in ten minutes." },
+      { id: "bryant_20", text: "I am hiding the backup drives in the grottos. The primary server is already wiped." }
+    ]
+  },
+  trail_10_spindle: {
+    id: "trail_10_spindle", name: "Trail 10: Spindle Core",
+    biome: "Deep crystal caves", types: ["PSYCHE", "FRACTURE", "HOLLOW"],
+    npc_dialogue: [
+      "Don't look too long at the reflections.",
+      "The hum... it gets louder the further down you go. I can't sleep anymore."
+    ],
+    slates: [
+      { id: "bryant_21", text: "The fissure in the sub-basement... it occupies space like a held breath. It's aware." },
+      { id: "bryant_22", text: "Executive Erick signed the directive. 7R-MORROW. That's my designation now." }
+    ]
+  },
+  trail_11_crest: {
+    id: "trail_11_crest", name: "Trail 11: Crest Ascent",
+    biome: "Snowy peak", types: ["GLACIAL", "GALE", "STONE"],
+    npc_dialogue: [
+      "Only Harlan gets clearance to the summit. He's up there waiting for the end of the world.",
+      "The snow doesn't melt, even over the heated vents."
+    ],
+    slates: [
+      { id: "bryant_23", text: "They are coming. The transport is outside." },
+      { id: "bryant_24", text: "I left the master key in the east cache. If anyone finds this, don't let them open the door. They don't understand what" }
+    ]
+  },
+  trail_12_break: {
+    id: "trail_12_break", name: "Trail 12: The Break",
+    biome: "Anomaly zone", types: ["FRACTURE", "PSYCHE", "HOLLOW"],
+    npc_dialogue: [
+      "There's nothing past this point.",
+      "Just static."
+    ],
+    slates: [
+      { id: "bryant_25", text: "Site Null." }
+    ]
+  }
+};
+
 const chapterDialog = {
   pamela: {
     before: [
@@ -245,29 +393,29 @@ const environmentProfiles = Object.freeze({
     id: "millhaven",
     name: "Millhaven",
     shell: "harbor",
-    skyTop: "#21384e",
-    skyBottom: "#8198a4",
-    haze: "#d9d6c4",
-    smog: "#8ca1aa",
-    groundDark: "#49534f",
-    groundLight: "#71857e",
-    floor: "#708071",
-    floorAlt: "#83938a",
-    road: "#d1c59c",
-    roadLine: "#7b8e8c",
-    sand: "#c7bf97",
-    water: "#385d70",
-    waterHi: "#9ec7d3",
-    tree: "#5d6c54",
-    treeHi: "#a4b28c",
-    roof: "#846250",
-    wall: "#d8cfb2",
-    window: "#efe0af",
-    door: "#674d36",
-    shadow: "rgba(10, 14, 16, 0.24)",
-    lamp: "rgba(247, 226, 160, 0.14)",
-    prompt: "#f2e3b1",
-    accent: "#d7bf76",
+    skyTop: "#1a2b3c",
+    skyBottom: "#6c8088",
+    haze: "#b8b8ac",
+    smog: "#6b7e83",
+    groundDark: "#363d3d",
+    groundLight: "#5b6c69",
+    floor: "#5a6664",
+    floorAlt: "#6e7b78",
+    road: "#7a786a",
+    roadLine: "#56625e",
+    sand: "#9c9482",
+    water: "#274b5c",
+    waterHi: "#7eaeba",
+    tree: "#4a5744",
+    treeHi: "#869575",
+    roof: "#5e463a",
+    wall: "#8a8474",
+    window: "#e6c98a",
+    door: "#4a3624",
+    shadow: "rgba(8, 12, 14, 0.34)",
+    lamp: "rgba(230, 201, 138, 0.16)",
+    prompt: "#e6c98a",
+    accent: "#a89060",
     overhead: "mist"
   },
   vayne_cross: {
@@ -448,29 +596,29 @@ const environmentProfiles = Object.freeze({
     id: "saltreach",
     name: "Saltreach",
     shell: "port",
-    skyTop: "#102233",
-    skyBottom: "#5f8fa0",
-    haze: "#e2d5c2",
-    smog: "#64858b",
-    groundDark: "#26373d",
-    groundLight: "#607b7d",
-    floor: "#7b8f8b",
-    floorAlt: "#9aaea7",
-    road: "#85674e",
-    roadLine: "#c3a07a",
-    sand: "#d8c097",
-    water: "#174858",
-    waterHi: "#7cd7ce",
-    tree: "#4a5944",
-    treeHi: "#8ea768",
-    roof: "#946b68",
-    wall: "#e5d9c9",
-    window: "#81e0d1",
-    door: "#68432d",
-    shadow: "rgba(8, 13, 18, 0.28)",
-    lamp: "rgba(129, 224, 209, 0.14)",
-    prompt: "#87e1d4",
-    accent: "#e79a74",
+    skyTop: "#0d1c2a",
+    skyBottom: "#4d7684",
+    haze: "#c7bda8",
+    smog: "#4f6b73",
+    groundDark: "#1f2c30",
+    groundLight: "#4f6668",
+    floor: "#5f7270",
+    floorAlt: "#788c87",
+    road: "#5e483a",
+    roadLine: "#8d6f54",
+    sand: "#b59f7a",
+    water: "#103747",
+    waterHi: "#3f8a90",
+    tree: "#3e4c3a",
+    treeHi: "#7a8f5e",
+    roof: "#6c4a44",
+    wall: "#b8a98e",
+    window: "#f1c98a",
+    door: "#5b3a25",
+    shadow: "rgba(6, 10, 14, 0.34)",
+    lamp: "rgba(241, 201, 138, 0.18)",
+    prompt: "#f1c98a",
+    accent: "#c97a4a",
     overhead: "rigging"
   },
   service_strand: {

@@ -119,6 +119,42 @@ roofs, accents, shadow, lamp glow, UI prompt color) plus a `shell` identifier an
 `fracture`, etc.). Renderers in `environmentRenderer.js` dispatch on `theme.id` and
 `theme.shell` to draw district-specific variations.
 
+### Visual / atmosphere system
+
+All visuals are drawn procedurally on a 2D canvas — there are no external image files for
+tiles. Every district renders through a layered pipeline so locations feel materially
+distinct even though they share the same tile codes:
+
+1. **Backdrop** (`drawBackdrop`) — sky / horizon gradient with per-theme prop bands
+   (Vayne Cross watch panels, Saltreach lamp posts, Dunwall industrial towers, Millhaven
+   houses on the horizon, Ironholt smokestacks).
+2. **Base tiles** (`drawBaseTile` → `drawGround` / `drawRoad` / `drawWater` / `drawStructure`)
+   — every tile type has theme-specific draw paths. Walls have brick-coursing mortar lines
+   and a 3px south-face cast shadow so buildings read as having height. Water is animated
+   with three independent sine-wave bands at varying speed/amplitude/parallax, a foam crest
+   on the top band, and two wandering specular glints. Millhaven grass tiles render six
+   deterministic blade clusters that sway from `Math.sin(tick * 1.6 + seed)`.
+3. **Actors and reflections** — sprites are drawn with optional water-reflection passes
+   for reflective floors (Vayne Cross).
+4. **Overhead tiles** (`drawOverheadTile`) — atmosphere-layer effects driven by the
+   `overhead` profile field: hanging wires, rigging, mist veils, snow drift, heat shimmer,
+   fracture cracks.
+5. **Warp markers** (`drawWarpMarker`) — door warps render an integrated panel glow that
+   uses the local `theme.window` / `theme.accent` palette so the marker reads as game art
+   rather than debug UI.
+6. **Atmosphere overlay** (`drawAtmosphere`) — animated drift clouds plus a per-location
+   vignette: Saltreach gets a cool sea-mist edge, Graymere a dense purple haze, Embermoor
+   a warm ash glow, Dunwall and Ironholt heavy industrial fog, Cresthaven a bright snow
+   vignette, Millhaven a damp coastal haze. The vignette is the cheapest and highest-impact
+   way to give each district a distinct mood.
+
+The art direction target is **neo-noir creature-collecting**: muted, weathered, and
+industrial across most of the route, with each district holding its own color register
+(Millhaven worn concrete, Saltreach rusted iron and salt-stained amber, Graymere fog-marsh
+purple-grey, Dunwall dim industrial brown, Ironholt foundry red-orange, Embermoor ember-ash,
+Cresthaven summit white). Locations should never read as the same place with different NPC
+placements.
+
 ## World Overview
 
 ### Districts (main badge route)
