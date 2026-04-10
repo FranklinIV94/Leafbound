@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- pterosaur body: clay-red, compact -->
+  <ellipse cx="64" cy="64" rx="18" ry="14" fill="#8A4030"/>
+  <ellipse cx="64" cy="62" rx="14" ry="11" fill="#9A5040"/>
+  <!-- broad leather wings -->
+  <path d="M46,58 L18,36 L10,42 L14,52 L22,56 L30,54 L38,60"
+        fill="#7A3828" stroke="#6A3020" stroke-width="1"/>
+  <path d="M82,58 L110,36 L118,42 L114,52 L106,56 L98,54 L90,60"
+        fill="#7A3828" stroke="#6A3020" stroke-width="1"/>
+  <!-- wing membrane lines -->
+  <line x1="40" y1="58" x2="16" y2="40" stroke="#6A3020" stroke-width="0.8" opacity="0.5"/>
+  <line x1="36" y1="60" x2="14" y2="48" stroke="#6A3020" stroke-width="0.8" opacity="0.5"/>
+  <line x1="88" y1="58" x2="112" y2="40" stroke="#6A3020" stroke-width="0.8" opacity="0.5"/>
+  <line x1="92" y1="60" x2="114" y2="48" stroke="#6A3020" stroke-width="0.8" opacity="0.5"/>
+  <!-- head: angular, crested -->
+  <path d="M52,48 Q56,34 64,30 Q72,34 76,48 L70,54 L58,54 Z" fill="#9A5040"/>
+  <!-- crest -->
+  <path d="M64,30 Q60,20 58,12" stroke="#8A4030" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M64,30 Q68,22 72,16" stroke="#8A4030" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- beak: sharp -->
+  <path d="M58,50 Q64,58 70,50" fill="#6A3020"/>
+  <path d="M60,50 Q64,54 68,50" fill="#7A3828"/>
+  <!-- eyes: fierce, amber -->
+  <circle cx="56" cy="40" r="4" fill="#1A1008"/>
+  <circle cx="72" cy="40" r="4" fill="#1A1008"/>
+  <circle cx="57" cy="39" r="2" fill="#D0A040" filter="url(#glow)"/>
+  <circle cx="73" cy="39" r="2" fill="#D0A040" filter="url(#glow)"/>
+  <!-- talons -->
+  <path d="M56,76 L52,86 L48,84 L50,80" stroke="#6A3020" stroke-width="2" fill="none"/>
+  <path d="M60,78 L58,88 L56,86" stroke="#6A3020" stroke-width="1.5" fill="none"/>
+  <path d="M72,76 L76,86 L80,84 L78,80" stroke="#6A3020" stroke-width="2" fill="none"/>
+  <path d="M68,78 L70,88 L72,86" stroke="#6A3020" stroke-width="1.5" fill="none"/>
+  <!-- tail -->
+  <path d="M64,76 Q64,86 60,94 Q58,98 62,96" stroke="#8A4030" stroke-width="3" fill="none" stroke-linecap="round"/>
+  
+</svg>

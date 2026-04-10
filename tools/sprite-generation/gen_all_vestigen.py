@@ -46,9 +46,9 @@ def svg_wrap(inner, vb=VB):
 def write_svg(name, facing, content):
     d = OUT_FRONT if facing == 'front' else OUT_BACK
     path = os.path.join(d, f"{name}.svg")
-    with open(path, 'w') as f:
+    with open(path, 'w', encoding='utf-8') as f:
         f.write(svg_wrap(content))
-    print(f"  ✓ {facing}/{name}.svg")
+    print(f"  + {facing}/{name}.svg")
 
 # ============================================================
 # BATCH 1: 15 ORIGINALS
@@ -1571,6 +1571,228 @@ def dawntalon():
 
 # ─────────────────────────────────────────────────────────
 
+# ============================================================
+# BATCH 4: MISSING REQUIRED VESTIGEN
+# ============================================================
+
+# ─────────────────────────────────────────────────────────
+# tanglevine — VERDANT
+# ─────────────────────────────────────────────────────────
+def tanglevine():
+    tc = TYPE_COLORS['VERDANT']
+    front = f'''
+  <!-- serpentine vine body -->
+  <path d="M64,24 Q76,30 80,48 Q84,68 64,80 Q44,92 50,110 Q54,120 70,120" stroke="#1E4430" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M64,24 Q76,30 80,48 Q84,68 64,80 Q44,92 50,110 Q54,120 70,120" stroke="#2A6848" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- coiling tendrils -->
+  <path d="M80,48 Q94,54 88,68 Q82,82 64,80" stroke="#2A6848" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M50,110 Q32,106 38,92 Q42,84 64,80" stroke="#2A6848" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- leafy crown -->
+  <path d="M64,18 L54,8 L64,12 L74,8 Z" fill="#38A078"/>
+  <path d="M64,18 L48,16 L60,22 Z" fill="#38A078"/>
+  <path d="M64,18 L80,16 L68,22 Z" fill="#38A078"/>
+  <path d="M64,24 L56,14 L64,18 L72,14 Z" fill="#40C8A0"/>
+  <!-- eyes: small beads -->
+  <circle cx="60" cy="26" r="2.5" fill="#1A3828"/>
+  <circle cx="68" cy="26" r="2.5" fill="#1A3828"/>
+  <circle cx="60" cy="26" r="1" fill="{tc}" filter="url(#glow)"/>
+  <circle cx="68" cy="26" r="1" fill="{tc}" filter="url(#glow)"/>
+  <!-- glowing veins -->
+  <path d="M64,30 Q74,38 72,50 Q66,66 54,72" stroke="{tc}" stroke-width="1.5" fill="none" filter="url(#glow)" opacity="0.6"/>
+  '''
+    back = f'''
+  <!-- serpentine vine body rear -->
+  <path d="M64,24 Q76,30 80,48 Q84,68 64,80 Q44,92 50,110 Q54,120 70,120" stroke="#1A3828" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <path d="M64,24 Q76,30 80,48 Q84,68 64,80 Q44,92 50,110 Q54,120 70,120" stroke="#1E4430" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- tendrils rear -->
+  <path d="M80,48 Q94,54 88,68 Q82,82 64,80" stroke="#2A6848" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <path d="M50,110 Q32,106 38,92 Q42,84 64,80" stroke="#2A6848" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+  <!-- rear spine glow -->
+  <path d="M64,24 Q76,30 80,48 Q84,68 64,80 Q44,92 50,110 Q54,120 70,120" stroke="{tc}" stroke-width="2" fill="none" filter="url(#glow)" opacity="0.4"/>
+  <!-- crown rear -->
+  <path d="M64,16 L52,6 L64,10 L76,6 Z" fill="#2A6848"/>
+  <path d="M64,16 L46,14 L58,20 Z" fill="#2A6848"/>
+  <path d="M64,16 L82,14 L70,20 Z" fill="#2A6848"/>
+  '''
+    write_svg('tanglevine', 'front', front)
+    write_svg('tanglevine', 'back', back)
+
+# ─────────────────────────────────────────────────────────
+# bublin — TIDE
+# ─────────────────────────────────────────────────────────
+def bublin():
+    tc = TYPE_COLORS['TIDE']
+    front = f'''
+  <!-- translucent dome body -->
+  <ellipse cx="64" cy="60" rx="28" ry="26" fill="#1C3858" opacity="0.8"/>
+  <ellipse cx="64" cy="58" rx="24" ry="22" fill="#285888" opacity="0.7"/>
+  <ellipse cx="60" cy="50" rx="8" ry="5" fill="#5898D8" opacity="0.6"/>
+  <!-- water droplet tail hanging from base -->
+  <path d="M64,86 Q72,96 64,108 Q56,96 64,86" fill="#285888" opacity="0.8"/>
+  <path d="M64,90 Q68,98 64,104 Q60,98 64,90" fill="#1C3858" opacity="0.6"/>
+  <!-- internal core float -->
+  <circle cx="64" cy="62" r="10" fill="#0C1C30"/>
+  <circle cx="64" cy="62" r="8" fill="#1A3858"/>
+  <!-- bubble eyes -->
+  <circle cx="56" cy="60" r="3" fill="#102038"/>
+  <circle cx="72" cy="60" r="3" fill="#102038"/>
+  <circle cx="56" cy="60" r="1" fill="{tc}" filter="url(#glow)"/>
+  <circle cx="72" cy="60" r="1" fill="{tc}" filter="url(#glow)"/>
+  <!-- highlight arc -->
+  <path d="M44,48 Q64,34 84,48" stroke="#78B8F0" stroke-width="2" fill="none" opacity="0.4"/>
+  '''
+    back = f'''
+  <!-- dome body rear -->
+  <ellipse cx="64" cy="60" rx="28" ry="26" fill="#183050" opacity="0.9"/>
+  <ellipse cx="64" cy="58" rx="24" ry="22" fill="#204870" opacity="0.8"/>
+  <!-- tail rear -->
+  <path d="M64,86 Q72,96 64,108 Q56,96 64,86" fill="#204870" opacity="0.9"/>
+  <path d="M64,90 Q68,98 64,104 Q60,98 64,90" fill="#183050" opacity="0.7"/>
+  <!-- inner core rear barely visible -->
+  <circle cx="64" cy="60" r="10" fill="#102038" opacity="0.8"/>
+  <!-- dorsal glow line -->
+  <path d="M64,36 Q64,60 64,84" stroke="{tc}" stroke-width="2" fill="none" opacity="0.3"/>
+  '''
+    write_svg('bublin', 'front', front)
+    write_svg('bublin', 'back', back)
+
+# ─────────────────────────────────────────────────────────
+# frondling — VERDANT
+# ─────────────────────────────────────────────────────────
+def frondling():
+    tc = TYPE_COLORS['VERDANT']
+    front = f'''
+  <!-- round compact body grub-like -->
+  <ellipse cx="64" cy="74" rx="22" ry="18" fill="#2A3818"/>
+  <ellipse cx="64" cy="72" rx="18" ry="14" fill="#384820"/>
+  <!-- ribbed segments -->
+  <path d="M46,74 Q64,80 82,74" stroke="#1E2C10" stroke-width="1.5" fill="none"/>
+  <path d="M48,80 Q64,86 80,80" stroke="#1E2C10" stroke-width="1.5" fill="none"/>
+  <!-- fern frond wings -->
+  <path d="M46,68 Q24,60 12,44 Q30,52 48,60" fill="#38A078" stroke="#1E4430" stroke-width="1"/>
+  <path d="M82,68 Q104,60 116,44 Q98,52 80,60" fill="#38A078" stroke="#1E4430" stroke-width="1"/>
+  <path d="M44,72 Q20,68 10,58 Q28,64 46,68" fill="#2A6848" opacity="0.8"/>
+  <path d="M84,72 Q108,68 118,58 Q100,64 82,68" fill="#2A6848" opacity="0.8"/>
+  <!-- head section -->
+  <ellipse cx="64" cy="60" rx="14" ry="10" fill="#2A3818"/>
+  <circle cx="58" cy="58" r="3" fill="#1A2810"/>
+  <circle cx="70" cy="58" r="3" fill="#1A2810"/>
+  <circle cx="58" cy="58" r="1.5" fill="{tc}" filter="url(#glow)"/>
+  <circle cx="70" cy="58" r="1.5" fill="{tc}" filter="url(#glow)"/>
+  <!-- tiny feeding legs -->
+  <rect x="52" y="90" width="4" height="6" rx="2" fill="#1E2C10"/>
+  <rect x="60" y="92" width="4" height="6" rx="2" fill="#1E2C10"/>
+  <rect x="64" y="92" width="4" height="6" rx="2" fill="#1E2C10"/>
+  <rect x="72" y="90" width="4" height="6" rx="2" fill="#1E2C10"/>
+  '''
+    back = f'''
+  <!-- grub body rear -->
+  <ellipse cx="64" cy="74" rx="22" ry="18" fill="#1E2C10"/>
+  <ellipse cx="64" cy="72" rx="18" ry="14" fill="#2A3818"/>
+  <!-- rear ribbed segments -->
+  <path d="M46,70 Q64,76 82,70" stroke="#16200A" stroke-width="1.5" fill="none"/>
+  <path d="M48,76 Q64,82 80,76" stroke="#16200A" stroke-width="1.5" fill="none"/>
+  <path d="M52,82 Q64,88 76,82" stroke="#16200A" stroke-width="1.5" fill="none"/>
+  <!-- wide fern wings dominating from behind -->
+  <path d="M48,66 Q24,56 10,40 Q32,50 50,56" fill="#2A6848" stroke="#1E4430" stroke-width="1.5"/>
+  <path d="M80,66 Q104,56 118,40 Q96,50 78,56" fill="#2A6848" stroke="#1E4430" stroke-width="1.5"/>
+  <!-- dorsal spine line -->
+  <line x1="64" y1="56" x2="64" y2="88" stroke="{tc}" stroke-width="1.2" opacity="0.4"/>
+  '''
+    write_svg('frondling', 'front', front)
+    write_svg('frondling', 'back', back)
+
+# ─────────────────────────────────────────────────────────
+# willowsp — GALE
+# ─────────────────────────────────────────────────────────
+def willowsp():
+    tc = TYPE_COLORS['GALE']
+    front = f'''
+  <!-- wispy elongated cloud form -->
+  <path d="M64,24 Q78,34 72,56 Q66,78 64,104 Q62,78 56,56 Q50,34 64,24" fill="#4B667D" opacity="0.85"/>
+  <path d="M64,32 Q74,40 68,58 Q64,74 64,96 Q64,74 60,58 Q54,40 64,32" fill="#759CBF" opacity="0.75"/>
+  <!-- luminous gale core -->
+  <circle cx="64" cy="48" r="8" fill="#E6FAFF" filter="url(#glow)"/>
+  <circle cx="64" cy="48" r="4" fill="#FFFFFF"/>
+  <!-- trailing filament hairs -->
+  <path d="M64,24 Q80,28 84,40 Q88,52 76,64" stroke="#759CBF" stroke-width="2.5" fill="none" opacity="0.6"/>
+  <path d="M64,24 Q48,28 44,40 Q40,52 52,64" stroke="#759CBF" stroke-width="2.5" fill="none" opacity="0.6"/>
+  <path d="M72,36 Q88,44 86,56 Q84,68 76,80" stroke="#759CBF" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M56,36 Q40,44 42,56 Q44,68 52,80" stroke="#759CBF" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <!-- eyes inside core -->
+  <circle cx="60" cy="48" r="1.5" fill="#283A48"/>
+  <circle cx="68" cy="48" r="1.5" fill="#283A48"/>
+  <!-- floating wind streaks -->
+  <path d="M40,70 Q48,74 52,70" stroke="{tc}" stroke-width="1" fill="none" opacity="0.4"/>
+  <path d="M88,70 Q80,74 76,70" stroke="{tc}" stroke-width="1" fill="none" opacity="0.4"/>
+  '''
+    back = f'''
+  <!-- elongated back form -->
+  <path d="M64,24 Q76,34 70,56 Q66,76 64,100 Q62,76 58,56 Q52,34 64,24" fill="#364A5E" opacity="0.9"/>
+  <path d="M64,30 Q72,38 68,56 Q65,72 64,90 Q63,72 60,56 Q56,38 64,30" fill="#4B667D" opacity="0.8"/>
+  <!-- obscured core -->
+  <circle cx="64" cy="48" r="10" fill="#759CBF" filter="url(#glow)" opacity="0.4"/>
+  <!-- trailing hairs rear -->
+  <path d="M64,26 Q82,30 86,44 Q90,56 78,68" stroke="#4B667D" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M64,26 Q46,30 42,44 Q38,56 50,68" stroke="#4B667D" stroke-width="2" fill="none" opacity="0.7"/>
+  <!-- faint spine wind line -->
+  <line x1="64" y1="36" x2="64" y2="88" stroke="{tc}" stroke-width="1.5" opacity="0.3"/>
+  '''
+    write_svg('willowsp', 'front', front)
+    write_svg('willowsp', 'back', back)
+
+# ─────────────────────────────────────────────────────────
+# murklet — DEEP
+# ─────────────────────────────────────────────────────────
+def murklet():
+    tc = TYPE_COLORS['DEEP']
+    front = f'''
+  <!-- squat bottom dweller -->
+  <ellipse cx="64" cy="80" rx="36" ry="20" fill="#0C1420"/>
+  <ellipse cx="64" cy="76" rx="32" ry="16" fill="#142438"/>
+  <!-- wide flat head -->
+  <ellipse cx="64" cy="62" rx="28" ry="14" fill="#0C1420"/>
+  <path d="M38,62 Q64,74 90,62 Q64,50 38,62" fill="#1A2D44"/>
+  <!-- vestigial fin-arms -->
+  <path d="M32,74 L18,80 L22,86 Z" fill="#142438" stroke="#0A101C" stroke-width="1"/>
+  <path d="M96,74 L110,80 L106,86 Z" fill="#142438" stroke="#0A101C" stroke-width="1"/>
+  <path d="M42,88 L30,96 L36,102 Z" fill="#0C1420" stroke="#0A101C" stroke-width="1"/>
+  <path d="M86,88 L98,96 L92,102 Z" fill="#0C1420" stroke="#0A101C" stroke-width="1"/>
+  <!-- glowing bioluminescent spots -->
+  <circle cx="46" cy="62" r="2.5" fill="{tc}" filter="url(#glow)"/>
+  <circle cx="82" cy="62" r="2.5" fill="{tc}" filter="url(#glow)"/>
+  <circle cx="56" cy="82" r="1.5" fill="#E0F0FF" filter="url(#glow)"/>
+  <circle cx="64" cy="84" r="1.5" fill="#E0F0FF" filter="url(#glow)"/>
+  <circle cx="72" cy="82" r="1.5" fill="#E0F0FF" filter="url(#glow)"/>
+  <!-- blank fishy eyes -->
+  <circle cx="52" cy="56" r="3" fill="#E0F0FF"/>
+  <circle cx="76" cy="56" r="3" fill="#E0F0FF"/>
+  <circle cx="52" cy="56" r="1" fill="#04080E"/>
+  <circle cx="76" cy="56" r="1" fill="#04080E"/>
+  <!-- wide murky mouth -->
+  <path d="M54,66 Q64,70 74,66" stroke="#0A101C" stroke-width="1.5" fill="none"/>
+  '''
+    back = f'''
+  <!-- squat rear -->
+  <ellipse cx="64" cy="78" rx="36" ry="20" fill="#0A101C"/>
+  <ellipse cx="64" cy="74" rx="32" ry="16" fill="#101C2E"/>
+  <!-- back of wide head -->
+  <ellipse cx="64" cy="60" rx="28" ry="14" fill="#0A101C"/>
+  <path d="M38,60 Q64,72 90,60 Q64,48 38,60" fill="#142438"/>
+  <!-- fin-arms rear -->
+  <path d="M34,74 L20,78 L26,84 Z" fill="#0C1420"/>
+  <path d="M94,74 L108,78 L102,84 Z" fill="#0C1420"/>
+  <!-- dorsal spots -->
+  <circle cx="54" cy="64" r="2" fill="{tc}" filter="url(#glow)" opacity="0.6"/>
+  <circle cx="74" cy="64" r="2" fill="{tc}" filter="url(#glow)" opacity="0.6"/>
+  <circle cx="64" cy="58" r="2" fill="{tc}" filter="url(#glow)" opacity="0.8"/>
+  <!-- dorsal ridge -->
+  <line x1="64" y1="52" x2="64" y2="88" stroke="#1A2D44" stroke-width="2"/>
+  '''
+    write_svg('murklet', 'front', front)
+    write_svg('murklet', 'back', back)
+
+# ─────────────────────────────────────────────────────────
 
 # ============================================================
 # RUN ALL
@@ -1607,4 +1829,10 @@ if __name__ == '__main__':
     cogmind()
     glimspect()
     dawntalon()
-    print(f"\nDone — 50 SVGs in {OUT_FRONT}/ and {OUT_BACK}/")
+    # Batch 4: Missing Required Vestigen
+    tanglevine()
+    bublin()
+    frondling()
+    willowsp()
+    murklet()
+    print(f"\nDone — 60 SVGs in {OUT_FRONT}/ and {OUT_BACK}/")

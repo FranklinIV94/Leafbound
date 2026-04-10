@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- silhouette defined by absence -->
+  <path d="M64,18 Q88,24 92,52 Q96,78 82,102 L46,102 Q32,78 36,52 Q40,24 64,18" fill="#0C0C10" stroke="#282830" stroke-width="0.5"/>
+  <!-- void hollows: holes in the form -->
+  <ellipse cx="52" cy="50" rx="8" ry="10" fill="#020204"/>
+  <ellipse cx="76" cy="50" rx="8" ry="10" fill="#020204"/>
+  <ellipse cx="64" cy="76" rx="10" ry="8" fill="#020204"/>
+  <!-- self-erasing edges: fragments missing -->
+  <path d="M40,36 Q36,32 38,26" stroke="#0C0C10" stroke-width="4" fill="none" opacity="0.6"/>
+  <path d="M88,34 Q92,30 90,24" stroke="#0C0C10" stroke-width="4" fill="none" opacity="0.6"/>
+  <path d="M36,80 Q30,84 32,92" stroke="#0C0C10" stroke-width="3" fill="none" opacity="0.5"/>
+  <path d="M92,78 Q98,82 96,90" stroke="#0C0C10" stroke-width="3" fill="none" opacity="0.5"/>
+  <!-- dim outline of where features should be -->
+  <ellipse cx="52" cy="50" rx="10" ry="12" fill="none" stroke="#404048" stroke-width="0.8" opacity="0.3"/>
+  <ellipse cx="76" cy="50" rx="10" ry="12" fill="none" stroke="#404048" stroke-width="0.8" opacity="0.3"/>
+  <!-- barely-there eye pinpoints -->
+  <circle cx="52" cy="50" r="1.5" fill="#404048" filter="url(#glow)" opacity="0.5"/>
+  <circle cx="76" cy="50" r="1.5" fill="#404048" filter="url(#glow)" opacity="0.5"/>
+  <!-- static/noise texture suggestion -->
+  <circle cx="58" cy="34" r="0.8" fill="#404048" opacity="0.2"/>
+  <circle cx="70" cy="38" r="0.6" fill="#404048" opacity="0.15"/>
+  <circle cx="48" cy="68" r="0.7" fill="#404048" opacity="0.2"/>
+  <circle cx="80" cy="66" r="0.5" fill="#404048" opacity="0.15"/>
+  
+</svg>

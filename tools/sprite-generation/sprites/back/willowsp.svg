@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- elongated back form -->
+  <path d="M64,24 Q76,34 70,56 Q66,76 64,100 Q62,76 58,56 Q52,34 64,24" fill="#364A5E" opacity="0.9"/>
+  <path d="M64,30 Q72,38 68,56 Q65,72 64,90 Q63,72 60,56 Q56,38 64,30" fill="#4B667D" opacity="0.8"/>
+  <!-- obscured core -->
+  <circle cx="64" cy="48" r="10" fill="#759CBF" filter="url(#glow)" opacity="0.4"/>
+  <!-- trailing hairs rear -->
+  <path d="M64,26 Q82,30 86,44 Q90,56 78,68" stroke="#4B667D" stroke-width="2" fill="none" opacity="0.7"/>
+  <path d="M64,26 Q46,30 42,44 Q38,56 50,68" stroke="#4B667D" stroke-width="2" fill="none" opacity="0.7"/>
+  <!-- faint spine wind line -->
+  <line x1="64" y1="36" x2="64" y2="88" stroke="#90B8D0" stroke-width="1.5" opacity="0.3"/>
+  
+</svg>

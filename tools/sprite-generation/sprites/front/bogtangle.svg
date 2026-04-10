@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- massive low body: frogfish meets pitcher plant -->
+  <ellipse cx="64" cy="82" rx="48" ry="28" fill="#1E2010"/>
+  <ellipse cx="64" cy="78" rx="44" ry="26" fill="#283418"/>
+  <!-- mottled marsh patches -->
+  <ellipse cx="48" cy="74" rx="12" ry="8" fill="#2E3C1E" opacity="0.6"/>
+  <ellipse cx="82" cy="76" rx="10" ry="7" fill="#344220" opacity="0.5"/>
+  <ellipse cx="64" cy="86" rx="14" ry="6" fill="#2A361A" opacity="0.4"/>
+  <!-- carnivorous maw: wide, pitcher-plant lipped -->
+  <path d="M34,70 Q42,58 54,56 Q64,54 74,56 Q86,58 94,70" fill="#1A1C0C" stroke="#283418" stroke-width="1"/>
+  <!-- inner maw: reddish-purple digestive -->
+  <path d="M40,68 Q52,60 64,58 Q76,60 88,68" fill="#8B3A9C" opacity="0.2"/>
+  <!-- teeth: thorn-like -->
+  <polygon points="42,68 44,62 46,68" fill="#3A4424"/>
+  <polygon points="52,66 54,58 56,66" fill="#3A4424"/>
+  <polygon points="72,66 74,58 76,66" fill="#3A4424"/>
+  <polygon points="84,68 86,62 88,68" fill="#3A4424"/>
+  <!-- lure filament: glowing bioluminescent tip -->
+  <path d="M64,56 Q58,36 52,24 Q48,16 50,10" stroke="#344220" stroke-width="2" fill="none"/>
+  <circle cx="50" cy="10" r="5" fill="#8B3A9C" filter="url(#glow)" opacity="0.7"/>
+  <circle cx="50" cy="10" r="2.5" fill="#D080D0"/>
+  <!-- eyes: half-submerged, barely visible -->
+  <circle cx="44" cy="70" r="4" fill="#0C0E06"/>
+  <circle cx="84" cy="70" r="4" fill="#0C0E06"/>
+  <circle cx="44" cy="70" r="2" fill="#A0B040" opacity="0.7"/>
+  <circle cx="84" cy="70" r="2" fill="#A0B040" opacity="0.7"/>
+  <!-- vine tendrils spread out -->
+  <path d="M22,80 Q14,76 8,80 Q12,84 6,90" stroke="#1E2810" stroke-width="3" fill="none"/>
+  <path d="M106,80 Q114,76 120,80 Q116,84 122,90" stroke="#1E2810" stroke-width="3" fill="none"/>
+  <!-- mud base -->
+  <ellipse cx="64" cy="106" rx="40" ry="8" fill="#161C0A" opacity="0.5"/>
+  
+</svg>

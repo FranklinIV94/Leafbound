@@ -433,6 +433,7 @@ CHARACTERS = {
         'head_w': 12, 'head_h': 11, 'body_w': 16, 'body_h': 10,
         'leg_w': 5, 'leg_h': 13, 'arm_w': 4, 'arm_h': 10,
         'foot_w': 5, 'foot_h': 4,
+        'coat_ext': 3,
         'detail_fn': _detail_rain_radio,
     },
 
@@ -441,9 +442,10 @@ CHARACTERS = {
         'coat': hex_to_rgb('#1E1420'), 'pants': hex_to_rgb('#141018'),
         'shoes': hex_to_rgb('#100C10'),
         'hair_style': 'spiky',
-        'head_w': 12, 'head_h': 11, 'body_w': 15, 'body_h': 10,
-        'leg_w': 5, 'leg_h': 13, 'arm_w': 4, 'arm_h': 10,
-        'foot_w': 5, 'foot_h': 4,
+        'head_w': 13, 'head_h': 11, 'body_w': 17, 'body_h': 11,
+        'leg_w': 5, 'leg_h': 12, 'arm_w': 4, 'arm_h': 11,
+        'foot_w': 6, 'foot_h': 4,
+        'collar_h': 2,
         'detail_fn': _detail_corvin_accent,
     },
 
@@ -464,10 +466,10 @@ CHARACTERS = {
         'coat': hex_to_rgb('#1A1A28'), 'pants': hex_to_rgb('#141420'),
         'shoes': hex_to_rgb('#0E0C14'),
         'hair_style': 'slick',
-        'head_w': 11, 'head_h': 11, 'body_w': 14, 'body_h': 10,
-        'leg_w': 5, 'leg_h': 13, 'arm_w': 3, 'arm_h': 10,
+        'head_w': 11, 'head_h': 12, 'body_w': 14, 'body_h': 10,
+        'leg_w': 5, 'leg_h': 14, 'arm_w': 3, 'arm_h': 10,
         'foot_w': 4, 'foot_h': 4,
-        'collar_h': 3,
+        'collar_h': 4,
         'detail_fn': _detail_vale_tie,
     },
 
@@ -476,10 +478,10 @@ CHARACTERS = {
         'coat': hex_to_rgb('#282018'), 'pants': hex_to_rgb('#1A1810'),
         'shoes': hex_to_rgb('#100E08'),
         'hair_style': 'short',
-        'head_w': 13, 'head_h': 10, 'body_w': 20, 'body_h': 11,
-        'leg_w': 6, 'leg_h': 10, 'arm_w': 5, 'arm_h': 10,
+        'head_w': 13, 'head_h': 10, 'body_w': 22, 'body_h': 12,
+        'leg_w': 6, 'leg_h': 10, 'arm_w': 5, 'arm_h': 11,
         'foot_w': 6, 'foot_h': 4,
-        'shoulder_pad': 1,
+        'shoulder_pad': 3,
         'detail_fn': _detail_harlan_belt,
     },
 
@@ -504,6 +506,19 @@ CHARACTERS = {
         'foot_w': 4, 'foot_h': 3,
         'coat_ext': 4,
         'detail_fn': _detail_m_cloak,
+    },
+
+    'renata': {
+        'hair': hex_to_rgb('#2A3830'), 'skin': hex_to_rgb('#B89068'),
+        'coat': hex_to_rgb('#1E2A28'), 'pants': hex_to_rgb('#141C1A'),
+        'shoes': hex_to_rgb('#0E1210'),
+        'hair_style': 'slick',
+        'head_w': 11, 'head_h': 10, 'body_w': 14, 'body_h': 11,
+        'leg_w': 4, 'leg_h': 12, 'arm_w': 3, 'arm_h': 11,
+        'foot_w': 4, 'foot_h': 3,
+        'collar_h': 2,
+        'shoulder_pad': 1,
+        'detail_fn': None,
     },
 
     'dock_worker': {
@@ -624,7 +639,7 @@ def generate_preview():
 
     path = os.path.join(OUT_DIR, "_preview.png")
     preview.save(path)
-    print(f"  ✓ Preview: {path}")
+    print(f"  + Preview: {path}")
 
 
 # ── MAIN ─────────────────────────────────────────────────────────────
@@ -642,7 +657,7 @@ def main():
         if params.get('collar_h', 0) > 0: features.append('collar')
         if params.get('detail_fn'): features.append('details')
         feat_str = ', '.join(features) if features else 'base'
-        print(f"  ✓ {name:<20} {params['hair_style']:<8} [{feat_str}]")
+        print(f"  + {name:<20} {params['hair_style']:<8} [{feat_str}]")
 
     print(f"\nDone — {len(CHARACTERS)} sheets ({SHEET_W}×{SHEET_H} each) in {OUT_DIR}/")
 

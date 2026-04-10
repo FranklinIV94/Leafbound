@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- serpentine upright body: coiled posture -->
+  <path d="M64,36 Q78,40 82,56 Q86,72 80,88 Q74,100 64,104 Q54,100 48,88 Q42,72 46,56 Q50,40 64,36"
+        fill="#2A2228"/>
+  <path d="M64,40 Q74,44 78,56 Q82,70 76,86 Q70,96 64,100 Q58,96 52,86 Q46,70 50,56 Q54,44 64,40"
+        fill="#342A30"/>
+  <!-- lava seam lines -->
+  <path d="M52,48 Q54,60 50,72 Q48,82 52,90" stroke="#C84E28" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M76,48 Q74,60 78,72 Q80,82 76,90" stroke="#C84E28" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M64,42 Q62,56 64,68 Q66,80 64,92" stroke="#C84E28" stroke-width="1" fill="none" opacity="0.4"/>
+  <!-- scale texture suggestion -->
+  <path d="M56,56 L60,54 L64,56 L68,54 L72,56" stroke="#3E3438" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M54,68 L58,66 L62,68 L66,66 L70,68 L74,66" stroke="#3E3438" stroke-width="1" fill="none" opacity="0.5"/>
+  <!-- head: angular reptilian -->
+  <path d="M50,34 Q54,22 64,18 Q74,22 78,34 L72,40 L56,40 Z" fill="#342A30"/>
+  <path d="M52,32 Q56,24 64,20 Q72,24 76,32" fill="#3A3036"/>
+  <!-- eyes: black sclera, orange iris -->
+  <circle cx="56" cy="28" r="5" fill="#0A0808"/>
+  <circle cx="72" cy="28" r="5" fill="#0A0808"/>
+  <circle cx="57" cy="27" r="2.5" fill="#C84E28" filter="url(#glow)"/>
+  <circle cx="73" cy="27" r="2.5" fill="#C84E28" filter="url(#glow)"/>
+  <circle cx="57" cy="27" r="1" fill="#FFD060"/>
+  <circle cx="73" cy="27" r="1" fill="#FFD060"/>
+  <!-- snout -->
+  <path d="M58,34 Q64,38 70,34" stroke="#2A2228" stroke-width="1" fill="none"/>
+  <!-- split tail-flame -->
+  <path d="M58,100 Q52,108 46,114 Q50,112 48,120" stroke="#342A30" stroke-width="3" fill="none"/>
+  <path d="M70,100 Q76,108 82,114 Q78,112 80,120" stroke="#342A30" stroke-width="3" fill="none"/>
+  <!-- flame tips -->
+  <path d="M46,114 Q44,118 48,122 Q46,120 48,124" fill="#C84E28" filter="url(#glow)" opacity="0.8"/>
+  <path d="M82,114 Q84,118 80,122 Q82,120 80,124" fill="#C84E28" filter="url(#glow)" opacity="0.8"/>
+  <!-- small forelimbs -->
+  <path d="M48,60 L38,56 L34,60" stroke="#2A2228" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M80,60 L90,56 L94,60" stroke="#2A2228" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  
+</svg>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- smoke-cloak body: uncertain edges -->
+  <ellipse cx="64" cy="74" rx="28" ry="36" fill="#18121E" opacity="0.9"/>
+  <ellipse cx="64" cy="72" rx="24" ry="32" fill="#201828"/>
+  <!-- dissolving edges — fragmented shapes -->
+  <path d="M38,60 Q32,72 36,88 Q30,94 34,102" stroke="#18121E" stroke-width="4" fill="none" opacity="0.5"/>
+  <path d="M90,58 Q96,70 92,86 Q98,92 94,100" stroke="#18121E" stroke-width="4" fill="none" opacity="0.5"/>
+  <!-- ash particles drifting -->
+  <circle cx="40" cy="48" r="1.5" fill="#484050" opacity="0.5"/>
+  <circle cx="88" cy="44" r="1" fill="#484050" opacity="0.4"/>
+  <circle cx="46" cy="36" r="1.2" fill="#484050" opacity="0.3"/>
+  <circle cx="82" cy="52" r="1" fill="#484050" opacity="0.4"/>
+  <circle cx="36" cy="66" r="1.5" fill="#484050" opacity="0.3"/>
+  <!-- face that fails to resolve -->
+  <ellipse cx="64" cy="50" rx="16" ry="14" fill="#1C1424"/>
+  <!-- eyes: flickering, not quite there -->
+  <ellipse cx="56" cy="48" rx="5" ry="3" fill="#483868" filter="url(#softglow)" opacity="0.7"/>
+  <ellipse cx="72" cy="48" rx="5" ry="3" fill="#483868" filter="url(#softglow)" opacity="0.7"/>
+  <!-- mouth: barely visible slit -->
+  <line x1="58" y1="58" x2="70" y2="58" stroke="#483868" stroke-width="0.8" opacity="0.3"/>
+  <!-- lower dissolution -->
+  <path d="M48,100 Q46,110 50,120" stroke="#18121E" stroke-width="3" fill="none" opacity="0.4"/>
+  <path d="M80,100 Q82,110 78,120" stroke="#18121E" stroke-width="3" fill="none" opacity="0.4"/>
+  <path d="M64,106 Q64,114 62,124" stroke="#18121E" stroke-width="2" fill="none" opacity="0.3"/>
+  
+</svg>

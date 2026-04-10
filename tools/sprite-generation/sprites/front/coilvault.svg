@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- serpentine body: coiled upright, armored plates -->
+  <path d="M64,34 Q82,40 86,58 Q88,76 80,92 Q72,104 64,108 Q56,104 48,92 Q40,76 42,58 Q46,40 64,34"
+        fill="#3A3A44"/>
+  <path d="M64,38 Q78,44 82,58 Q84,74 76,88 Q70,100 64,104 Q58,100 52,88 Q44,74 46,58 Q50,44 64,38"
+        fill="#46464E"/>
+  <!-- overlapping lock-plate scales -->
+  <path d="M48,50 Q56,46 64,50 Q72,46 80,50" stroke="#2E2E38" stroke-width="2" fill="none"/>
+  <path d="M46,62 Q54,58 64,62 Q74,58 82,62" stroke="#2E2E38" stroke-width="2" fill="none"/>
+  <path d="M48,74 Q56,70 64,74 Q72,70 80,74" stroke="#2E2E38" stroke-width="2" fill="none"/>
+  <path d="M50,86 Q58,82 64,86 Q70,82 78,86" stroke="#2E2E38" stroke-width="2" fill="none"/>
+  <!-- keyhole emblems on scales -->
+  <circle cx="56" cy="56" r="3" fill="none" stroke="#8A8A9A" stroke-width="1" opacity="0.4"/>
+  <rect x="55" y="56" width="2" height="4" rx="0.5" fill="#8A8A9A" opacity="0.4"/>
+  <circle cx="72" cy="68" r="3" fill="none" stroke="#8A8A9A" stroke-width="1" opacity="0.4"/>
+  <rect x="71" y="68" width="2" height="4" rx="0.5" fill="#8A8A9A" opacity="0.4"/>
+  <!-- broad coin-flat head -->
+  <ellipse cx="64" cy="30" rx="22" ry="12" fill="#4E4E58"/>
+  <ellipse cx="64" cy="28" rx="18" ry="9" fill="#565660"/>
+  <!-- head plate lines -->
+  <line x1="48" y1="28" x2="80" y2="28" stroke="#3A3A44" stroke-width="1.5"/>
+  <line x1="64" y1="20" x2="64" y2="38" stroke="#3A3A44" stroke-width="1"/>
+  <!-- coin embossing on forehead -->
+  <circle cx="64" cy="26" r="5" fill="none" stroke="#8A8A9A" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="64" cy="26" r="2" fill="#8A8A9A" opacity="0.3"/>
+  <!-- eyes: metallic, slit pupils -->
+  <ellipse cx="54" cy="28" rx="4" ry="3" fill="#1A1A24"/>
+  <ellipse cx="74" cy="28" rx="4" ry="3" fill="#1A1A24"/>
+  <ellipse cx="54" cy="28" rx="1.5" ry="3" fill="#8A8A9A" opacity="0.7"/>
+  <ellipse cx="74" cy="28" rx="1.5" ry="3" fill="#8A8A9A" opacity="0.7"/>
+  <!-- tail coil visible at base -->
+  <path d="M56,104 Q48,110 44,106 Q40,100 46,96" stroke="#3A3A44" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M72,104 Q80,110 84,106 Q88,100 82,96" stroke="#3A3A44" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- rivet details -->
+  <circle cx="48" cy="44" r="1.5" fill="#5A5A64"/>
+  <circle cx="80" cy="44" r="1.5" fill="#5A5A64"/>
+  <circle cx="46" cy="68" r="1.5" fill="#5A5A64"/>
+  <circle cx="82" cy="68" r="1.5" fill="#5A5A64"/>
+  
+</svg>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- body rear -->
+  <ellipse cx="64" cy="72" rx="22" ry="14" fill="#3A3438"/>
+  <ellipse cx="64" cy="70" rx="18" ry="11" fill="#444040"/>
+  <!-- ember cracks rear -->
+  <path d="M54,64 L56,72 L52,76" stroke="#C84E28" stroke-width="1.2" fill="none" opacity="0.6"/>
+  <path d="M74,64 L72,72 L76,76" stroke="#C84E28" stroke-width="1.2" fill="none" opacity="0.6"/>
+  <!-- spine ember line -->
+  <line x1="64" y1="58" x2="64" y2="82" stroke="#C84E28" stroke-width="1.5" opacity="0.4"/>
+  <!-- legs rear -->
+  <path d="M46,76 L34,86 L32,84" fill="#3A3438"/>
+  <path d="M82,76 L94,86 L96,84" fill="#3A3438"/>
+  <!-- back of head -->
+  <ellipse cx="64" cy="56" rx="12" ry="8" fill="#484044"/>
+  <!-- tail-flame prominent from back -->
+  <path d="M64,82 Q58,94 52,104 Q60,96 64,108 Q68,96 76,104 Q70,94 64,82" fill="#C84E28" filter="url(#glow)"/>
+  <path d="M64,88 Q60,98 58,102 Q64,96 64,106 Q64,96 70,102 Q68,98 64,88" fill="#FFA040"/>
+  
+</svg>
