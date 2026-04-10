@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- body rear -->
+  <path d="M64,44 Q74,48 78,62 Q80,76 74,96 L54,96 Q48,76 50,62 Q54,48 64,44"
+        fill="#2A1830"/>
+  <path d="M64,48 Q72,52 74,62 Q76,74 72,92 L56,92 Q52,74 54,62 Q58,52 64,48"
+        fill="#301C36"/>
+  <!-- skull rear: thought lattice visible through -->
+  <ellipse cx="64" cy="28" rx="22" ry="18" fill="#3A2842" opacity="0.65"/>
+  <ellipse cx="64" cy="26" rx="18" ry="15" fill="#442E4E" opacity="0.4"/>
+  <!-- rear thought arcs -->
+  <path d="M50,24 Q57,20 64,24 Q71,20 78,24" stroke="#D070A0" stroke-width="1" fill="none" filter="url(#glow)" opacity="0.5"/>
+  <path d="M52,18 Q58,14 64,18 Q70,14 76,18" stroke="#D070A0" stroke-width="0.8" fill="none" filter="url(#glow)" opacity="0.4"/>
+  <!-- spine psyche line -->
+  <line x1="64" y1="40" x2="64" y2="92" stroke="#D070A0" stroke-width="2" opacity="0.2"/>
+  <!-- arms rear -->
+  <path d="M54,56 L38,50 L30,56" stroke="#2A1830" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M74,56 L90,50 L98,56" stroke="#2A1830" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- legs rear -->
+  <rect x="56" y="92" width="5" height="18" rx="1" fill="#2A1830"/>
+  <rect x="67" y="92" width="5" height="18" rx="1" fill="#2A1830"/>
+  
+</svg>

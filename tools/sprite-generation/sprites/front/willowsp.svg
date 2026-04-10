@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- wispy elongated cloud form -->
+  <path d="M64,24 Q78,34 72,56 Q66,78 64,104 Q62,78 56,56 Q50,34 64,24" fill="#4B667D" opacity="0.85"/>
+  <path d="M64,32 Q74,40 68,58 Q64,74 64,96 Q64,74 60,58 Q54,40 64,32" fill="#759CBF" opacity="0.75"/>
+  <!-- luminous gale core -->
+  <circle cx="64" cy="48" r="8" fill="#E6FAFF" filter="url(#glow)"/>
+  <circle cx="64" cy="48" r="4" fill="#FFFFFF"/>
+  <!-- trailing filament hairs -->
+  <path d="M64,24 Q80,28 84,40 Q88,52 76,64" stroke="#759CBF" stroke-width="2.5" fill="none" opacity="0.6"/>
+  <path d="M64,24 Q48,28 44,40 Q40,52 52,64" stroke="#759CBF" stroke-width="2.5" fill="none" opacity="0.6"/>
+  <path d="M72,36 Q88,44 86,56 Q84,68 76,80" stroke="#759CBF" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M56,36 Q40,44 42,56 Q44,68 52,80" stroke="#759CBF" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <!-- eyes inside core -->
+  <circle cx="60" cy="48" r="1.5" fill="#283A48"/>
+  <circle cx="68" cy="48" r="1.5" fill="#283A48"/>
+  <!-- floating wind streaks -->
+  <path d="M40,70 Q48,74 52,70" stroke="#90B8D0" stroke-width="1" fill="none" opacity="0.4"/>
+  <path d="M88,70 Q80,74 76,70" stroke="#90B8D0" stroke-width="1" fill="none" opacity="0.4"/>
+  
+</svg>

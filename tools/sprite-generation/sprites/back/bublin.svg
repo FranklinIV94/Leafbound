@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- dome body rear -->
+  <ellipse cx="64" cy="60" rx="28" ry="26" fill="#183050" opacity="0.9"/>
+  <ellipse cx="64" cy="58" rx="24" ry="22" fill="#204870" opacity="0.8"/>
+  <!-- tail rear -->
+  <path d="M64,86 Q72,96 64,108 Q56,96 64,86" fill="#204870" opacity="0.9"/>
+  <path d="M64,90 Q68,98 64,104 Q60,98 64,90" fill="#183050" opacity="0.7"/>
+  <!-- inner core rear barely visible -->
+  <circle cx="64" cy="60" r="10" fill="#102038" opacity="0.8"/>
+  <!-- dorsal glow line -->
+  <path d="M64,36 Q64,60 64,84" stroke="#3078C0" stroke-width="2" fill="none" opacity="0.3"/>
+  
+</svg>

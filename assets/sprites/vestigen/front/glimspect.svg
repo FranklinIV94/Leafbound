@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- lantern body: ornate streetlamp form -->
+  <rect x="56" y="58" width="16" height="48" rx="2" fill="#1A1420"/>
+  <rect x="58" y="62" width="12" height="40" rx="1" fill="#221A2A"/>
+  <!-- ornate base -->
+  <path d="M48,106 Q56,102 64,106 Q72,102 80,106 L80,112 L48,112 Z" fill="#1A1420"/>
+  <rect x="50" y="108" width="28" height="4" rx="1" fill="#161020"/>
+  <!-- lantern head: cracked glass housing -->
+  <path d="M44,32 Q44,16 64,12 Q84,16 84,32 L84,58 L44,58 Z" fill="#1E1628"/>
+  <!-- glass panels -->
+  <rect x="48" y="18" width="14" height="36" rx="1" fill="#2A2036" opacity="0.6"/>
+  <rect x="66" y="18" width="14" height="36" rx="1" fill="#2A2036" opacity="0.6"/>
+  <!-- cracks in glass -->
+  <path d="M52,22 L56,30 L54,38 L58,46" stroke="#3A3048" stroke-width="1" fill="none" opacity="0.6"/>
+  <path d="M76,24 L72,34 L74,42" stroke="#3A3048" stroke-width="1" fill="none" opacity="0.6"/>
+  <!-- inner glow: the ghost light -->
+  <ellipse cx="64" cy="36" rx="12" ry="14" fill="#483868" filter="url(#softglow)" opacity="0.3"/>
+  <ellipse cx="64" cy="36" rx="6" ry="8" fill="#8068A0" filter="url(#softglow)" opacity="0.4"/>
+  <!-- ghost face within the glow -->
+  <ellipse cx="58" cy="32" rx="4" ry="3" fill="#C0A8E0" filter="url(#glow)" opacity="0.7"/>
+  <ellipse cx="70" cy="32" rx="4" ry="3" fill="#C0A8E0" filter="url(#glow)" opacity="0.7"/>
+  <circle cx="58" cy="32" r="1.5" fill="#1A1420"/>
+  <circle cx="70" cy="32" r="1.5" fill="#1A1420"/>
+  <!-- grin -->
+  <path d="M56,42 Q64,48 72,42" stroke="#C0A8E0" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <!-- shadow warp: light distortion rays -->
+  <path d="M44,36 L28,30 L24,34" stroke="#483868" stroke-width="2" fill="none" opacity="0.25"/>
+  <path d="M84,36 L100,30 L104,34" stroke="#483868" stroke-width="2" fill="none" opacity="0.25"/>
+  <path d="M44,44 L30,50 L26,46" stroke="#483868" stroke-width="1.5" fill="none" opacity="0.2"/>
+  <path d="M84,44 L98,50 L102,46" stroke="#483868" stroke-width="1.5" fill="none" opacity="0.2"/>
+  <!-- shadow pool beneath -->
+  <ellipse cx="64" cy="114" rx="24" ry="6" fill="#0A0610" opacity="0.6"/>
+  <!-- ornate cap on top -->
+  <path d="M56,14 Q60,8 64,6 Q68,8 72,14" fill="#1A1420"/>
+  <circle cx="64" cy="6" r="3" fill="#483868" filter="url(#glow)" opacity="0.4"/>
+  
+</svg>

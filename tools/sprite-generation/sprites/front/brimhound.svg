@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- massive hound body: compacted black ash -->
+  <ellipse cx="64" cy="70" rx="38" ry="26" fill="#141014"/>
+  <ellipse cx="64" cy="68" rx="34" ry="22" fill="#1C1618"/>
+  <!-- ember seam cracks across body -->
+  <path d="M36,60 Q42,66 38,74" stroke="#C84E28" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M92,58 Q86,64 90,72" stroke="#C84E28" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M56,58 Q58,66 54,74" stroke="#C84E28" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M72,56 Q70,64 74,72" stroke="#C84E28" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M64,54 L64,80" stroke="#C84E28" stroke-width="0.8" fill="none" opacity="0.3"/>
+  <!-- powerful legs -->
+  <rect x="30" y="86" width="14" height="26" rx="3" fill="#141014"/>
+  <rect x="84" y="86" width="14" height="26" rx="3" fill="#141014"/>
+  <rect x="46" y="88" width="10" height="24" rx="2" fill="#181218"/>
+  <rect x="72" y="88" width="10" height="24" rx="2" fill="#181218"/>
+  <!-- ember glow at paw base -->
+  <ellipse cx="37" cy="112" rx="6" ry="2" fill="#C84E28" opacity="0.25"/>
+  <ellipse cx="91" cy="112" rx="6" ry="2" fill="#C84E28" opacity="0.25"/>
+  <!-- massive head -->
+  <path d="M40,42 Q46,26 64,20 Q82,26 88,42 L82,52 L46,52 Z" fill="#1C1618"/>
+  <path d="M44,40 Q50,28 64,24 Q78,28 84,40" fill="#201A1E"/>
+  <!-- muzzle: dark with ember glow inside -->
+  <path d="M52,46 Q64,54 76,46" fill="#0E0A0C"/>
+  <path d="M56,48 Q64,52 72,48" stroke="#C84E28" stroke-width="1" fill="none" opacity="0.4"/>
+  <!-- eyes: deep ember orange -->
+  <circle cx="52" cy="36" r="5" fill="#0A0608"/>
+  <circle cx="76" cy="36" r="5" fill="#0A0608"/>
+  <circle cx="53" cy="35" r="3" fill="#C84E28" filter="url(#glow)"/>
+  <circle cx="77" cy="35" r="3" fill="#C84E28" filter="url(#glow)"/>
+  <circle cx="53" cy="35" r="1.2" fill="#FFD060"/>
+  <circle cx="77" cy="35" r="1.2" fill="#FFD060"/>
+  <!-- pointed ears -->
+  <polygon points="42,38 34,16 50,32" fill="#1C1618"/>
+  <polygon points="86,38 94,16 78,32" fill="#1C1618"/>
+  <!-- mane: ash wisps -->
+  <path d="M44,48 Q38,42 34,50 Q36,44 30,48" stroke="#141014" stroke-width="3" fill="none" opacity="0.7"/>
+  <path d="M84,48 Q90,42 94,50 Q92,44 98,48" stroke="#141014" stroke-width="3" fill="none" opacity="0.7"/>
+  <!-- cinder trail particles -->
+  <circle cx="34" cy="114" r="1.5" fill="#C84E28" opacity="0.3"/>
+  <circle cx="94" cy="114" r="1" fill="#C84E28" opacity="0.25"/>
+  <circle cx="50" cy="116" r="1" fill="#C84E28" opacity="0.2"/>
+  
+</svg>

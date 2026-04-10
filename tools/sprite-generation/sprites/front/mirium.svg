@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- luminous upright form -->
+  <path d="M64,24 Q82,32 86,56 Q88,80 78,106 L50,106 Q40,80 42,56 Q46,32 64,24" fill="#E8E0F0" opacity="0.9"/>
+  <path d="M64,28 Q78,36 82,56 Q84,78 76,102 L52,102 Q44,78 46,56 Q50,36 64,28" fill="#F0E8F8"/>
+  <!-- archival wing shapes: translucent, halo-like -->
+  <path d="M42,44 Q20,36 14,50 Q12,64 26,72 Q36,68 42,56" fill="#D070A0" opacity="0.15"/>
+  <path d="M86,44 Q108,36 114,50 Q116,64 102,72 Q92,68 86,56" fill="#D070A0" opacity="0.15"/>
+  <path d="M42,44 Q22,38 16,50 Q14,62 28,70" fill="none" stroke="#D070A0" stroke-width="0.8" opacity="0.4"/>
+  <path d="M86,44 Q106,38 112,50 Q114,62 100,70" fill="none" stroke="#D070A0" stroke-width="0.8" opacity="0.4"/>
+  <!-- fracture seam: vertical -->
+  <line x1="64" y1="26" x2="64" y2="104" stroke="#B03050" stroke-width="1.5" opacity="0.3"/>
+  <!-- face: serene -->
+  <ellipse cx="64" cy="46" rx="12" ry="10" fill="#F4F0FA"/>
+  <!-- eyes: luminous, knowing -->
+  <ellipse cx="58" cy="44" rx="4" ry="3" fill="#D070A0" filter="url(#softglow)" opacity="0.8"/>
+  <ellipse cx="70" cy="44" rx="4" ry="3" fill="#D070A0" filter="url(#softglow)" opacity="0.8"/>
+  <circle cx="58" cy="44" r="1.2" fill="#FFFFFF"/>
+  <circle cx="70" cy="44" r="1.2" fill="#FFFFFF"/>
+  <!-- gentle mouth -->
+  <path d="M60,52 Q64,54 68,52" stroke="#D070A0" stroke-width="0.6" fill="none" opacity="0.4"/>
+  <!-- halo ring -->
+  <ellipse cx="64" cy="26" rx="16" ry="4" fill="none" stroke="#D070A0" stroke-width="1" filter="url(#softglow)" opacity="0.5"/>
+  <!-- floating sigils -->
+  <circle cx="36" cy="60" r="2" fill="#B03050" opacity="0.3"/>
+  <circle cx="92" cy="58" r="2" fill="#B03050" opacity="0.3"/>
+  <circle cx="40" cy="84" r="1.5" fill="#D070A0" opacity="0.2"/>
+  <circle cx="88" cy="82" r="1.5" fill="#D070A0" opacity="0.2"/>
+  
+</svg>

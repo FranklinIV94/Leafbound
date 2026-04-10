@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- body rear -->
+  <ellipse cx="64" cy="76" rx="32" ry="24" fill="#3A2818"/>
+  <ellipse cx="64" cy="72" rx="28" ry="20" fill="#3E2C16"/>
+  <!-- rust plating rear -->
+  <ellipse cx="56" cy="68" rx="16" ry="12" fill="#5A3420" opacity="0.5"/>
+  <ellipse cx="76" cy="70" rx="10" ry="8" fill="#6A3A1A" opacity="0.4"/>
+  <!-- spine ridge -->
+  <circle cx="56" cy="60" r="4" fill="#4A2C14"/>
+  <circle cx="64" cy="56" r="5" fill="#4A2C14"/>
+  <circle cx="72" cy="60" r="4" fill="#4A2C14"/>
+  <!-- acid trail -->
+  <path d="M60,96 Q62,104 58,112" stroke="#8B3A9C" stroke-width="2" fill="none" opacity="0.5"/>
+  <path d="M68,96 Q70,106 66,114" stroke="#8B3A9C" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <!-- back of head -->
+  <ellipse cx="64" cy="54" rx="18" ry="12" fill="#3E2C16"/>
+  <!-- legs rear -->
+  <rect x="40" y="94" width="10" height="14" rx="2" fill="#3A2414"/>
+  <rect x="78" y="94" width="10" height="14" rx="2" fill="#3A2414"/>
+  
+</svg>

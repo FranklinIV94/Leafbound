@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- tall slender body -->
+  <path d="M64,42 Q76,46 80,62 Q82,78 76,98 L52,98 Q46,78 48,62 Q52,46 64,42"
+        fill="#2A1830"/>
+  <path d="M64,46 Q74,50 76,62 Q78,76 74,94 L54,94 Q50,76 52,62 Q56,50 64,46"
+        fill="#321E38"/>
+  <!-- long thin arms -->
+  <path d="M52,58 L36,52 L28,58 L22,52" stroke="#2A1830" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M76,58 L92,52 L100,58 L106,52" stroke="#2A1830" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <!-- fingertip thought sparks -->
+  <circle cx="22" cy="52" r="2.5" fill="#D070A0" filter="url(#glow)" opacity="0.6"/>
+  <circle cx="106" cy="52" r="2.5" fill="#D070A0" filter="url(#glow)" opacity="0.6"/>
+  <!-- thin legs -->
+  <rect x="54" y="94" width="6" height="20" rx="1" fill="#2A1830"/>
+  <rect x="68" y="94" width="6" height="20" rx="1" fill="#2A1830"/>
+  <!-- translucent skull: large, domed -->
+  <ellipse cx="64" cy="28" rx="22" ry="18" fill="#3A2842" opacity="0.7"/>
+  <ellipse cx="64" cy="26" rx="18" ry="15" fill="#4A3454" opacity="0.5"/>
+  <!-- visible thought-arc lattice inside skull -->
+  <path d="M50,22 Q56,18 62,24 Q68,18 74,22" stroke="#D070A0" stroke-width="1" fill="none" filter="url(#glow)" opacity="0.6"/>
+  <path d="M52,28 Q58,32 64,26 Q70,32 76,28" stroke="#D070A0" stroke-width="0.8" fill="none" filter="url(#glow)" opacity="0.5"/>
+  <path d="M54,18 Q60,14 64,20 Q68,14 74,18" stroke="#D070A0" stroke-width="0.7" fill="none" filter="url(#glow)" opacity="0.4"/>
+  <!-- thought nodes -->
+  <circle cx="54" cy="20" r="1.5" fill="#D070A0" filter="url(#glow)" opacity="0.5"/>
+  <circle cx="74" cy="20" r="1.5" fill="#D070A0" filter="url(#glow)" opacity="0.5"/>
+  <circle cx="64" cy="16" r="1.5" fill="#D070A0" filter="url(#glow)" opacity="0.4"/>
+  <circle cx="58" cy="28" r="1" fill="#D070A0" filter="url(#glow)" opacity="0.4"/>
+  <circle cx="70" cy="28" r="1" fill="#D070A0" filter="url(#glow)" opacity="0.4"/>
+  <!-- eyes: large, psychic glow -->
+  <ellipse cx="56" cy="30" rx="5" ry="4" fill="#1A0C20"/>
+  <ellipse cx="72" cy="30" rx="5" ry="4" fill="#1A0C20"/>
+  <ellipse cx="56" cy="30" rx="3" ry="2.5" fill="#D070A0" filter="url(#softglow)" opacity="0.8"/>
+  <ellipse cx="72" cy="30" rx="3" ry="2.5" fill="#D070A0" filter="url(#softglow)" opacity="0.8"/>
+  <circle cx="56" cy="30" r="1" fill="#FFD0F0"/>
+  <circle cx="72" cy="30" r="1" fill="#FFD0F0"/>
+  <!-- ambient thought particles -->
+  <circle cx="36" cy="18" r="1.5" fill="#D070A0" opacity="0.25"/>
+  <circle cx="92" cy="20" r="1" fill="#D070A0" opacity="0.2"/>
+  <circle cx="40" cy="36" r="1" fill="#D070A0" opacity="0.2"/>
+  <circle cx="88" cy="34" r="1.2" fill="#D070A0" opacity="0.2"/>
+  
+</svg>

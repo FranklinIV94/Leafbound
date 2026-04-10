@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- luminous form rear -->
+  <path d="M64,26 Q80,34 84,56 Q86,78 76,104 L52,104 Q42,78 44,56 Q48,34 64,26" fill="#E0D8EC" opacity="0.85"/>
+  <path d="M64,30 Q76,38 80,56 Q82,76 74,100 L54,100 Q46,76 48,56 Q52,38 64,30" fill="#ECE4F4"/>
+  <!-- wing shapes rear -->
+  <path d="M44,46 Q24,38 18,52 Q16,64 30,70" fill="#D070A0" opacity="0.12"/>
+  <path d="M84,46 Q104,38 110,52 Q112,64 98,70" fill="#D070A0" opacity="0.12"/>
+  <!-- spine glow -->
+  <line x1="64" y1="28" x2="64" y2="102" stroke="#B03050" stroke-width="2" opacity="0.25"/>
+  <!-- halo rear -->
+  <ellipse cx="64" cy="28" rx="14" ry="3" fill="none" stroke="#D070A0" stroke-width="0.8" filter="url(#softglow)" opacity="0.4"/>
+  
+</svg>

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- serpentine body rear -->
+  <path d="M64,36 Q80,42 84,58 Q86,74 78,90 Q70,102 64,106 Q58,102 50,90 Q42,74 44,58 Q48,42 64,36"
+        fill="#3A3A44"/>
+  <path d="M64,40 Q76,46 80,58 Q82,72 74,86 Q68,98 64,102 Q60,98 54,86 Q46,72 48,58 Q52,46 64,40"
+        fill="#424248"/>
+  <!-- plate scales rear -->
+  <path d="M50,52 Q57,48 64,52 Q71,48 78,52" stroke="#2E2E38" stroke-width="2" fill="none"/>
+  <path d="M48,64 Q56,60 64,64 Q72,60 80,64" stroke="#2E2E38" stroke-width="2" fill="none"/>
+  <path d="M50,76 Q57,72 64,76 Q71,72 78,76" stroke="#2E2E38" stroke-width="2" fill="none"/>
+  <!-- spine hinge line -->
+  <line x1="64" y1="36" x2="64" y2="100" stroke="#8A8A9A" stroke-width="2" opacity="0.2"/>
+  <!-- back of head -->
+  <ellipse cx="64" cy="32" rx="20" ry="10" fill="#4E4E58"/>
+  <!-- rear rivets -->
+  <circle cx="50" cy="46" r="1.5" fill="#5A5A64"/>
+  <circle cx="78" cy="46" r="1.5" fill="#5A5A64"/>
+  <circle cx="48" cy="70" r="1.5" fill="#5A5A64"/>
+  <circle cx="80" cy="70" r="1.5" fill="#5A5A64"/>
+  <!-- tail coils rear -->
+  <path d="M58,102 Q50,108 46,104 Q42,98 48,94" stroke="#3A3A44" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <path d="M70,102 Q78,108 82,104 Q86,98 80,94" stroke="#3A3A44" stroke-width="6" fill="none" stroke-linecap="round"/>
+  
+</svg>

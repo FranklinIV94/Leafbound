@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- sediment shell: compressed sphere -->
+  <ellipse cx="64" cy="68" rx="36" ry="34" fill="#1C2030"/>
+  <ellipse cx="64" cy="66" rx="32" ry="30" fill="#242838"/>
+  <!-- pressure cracks -->
+  <path d="M40,50 L44,62 L38,74" stroke="#2848A0" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M88,48 L84,60 L90,72" stroke="#2848A0" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M64,36 L62,48 L66,58" stroke="#2848A0" stroke-width="0.8" fill="none" opacity="0.4"/>
+  <!-- sediment layers -->
+  <path d="M36,72 Q64,68 92,72" stroke="#1A1C28" stroke-width="2" fill="none"/>
+  <path d="M38,80 Q64,76 90,80" stroke="#1A1C28" stroke-width="1.5" fill="none"/>
+  <!-- stubby powerful legs -->
+  <rect x="38" y="96" width="14" height="16" rx="4" fill="#1C2030"/>
+  <rect x="76" y="96" width="14" height="16" rx="4" fill="#1C2030"/>
+  <!-- deep-sea eyes: bioluminescent -->
+  <circle cx="52" cy="60" r="6" fill="#0A0E18"/>
+  <circle cx="76" cy="60" r="6" fill="#0A0E18"/>
+  <circle cx="52" cy="60" r="3.5" fill="#2848A0" filter="url(#glow)"/>
+  <circle cx="76" cy="60" r="3.5" fill="#2848A0" filter="url(#glow)"/>
+  <circle cx="53" cy="59" r="1.2" fill="#80B0FF"/>
+  <circle cx="77" cy="59" r="1.2" fill="#80B0FF"/>
+  <!-- weight lines beneath -->
+  <line x1="44" y1="104" x2="44" y2="118" stroke="#14182A" stroke-width="2" opacity="0.4"/>
+  <line x1="84" y1="104" x2="84" y2="118" stroke="#14182A" stroke-width="2" opacity="0.4"/>
+  
+</svg>

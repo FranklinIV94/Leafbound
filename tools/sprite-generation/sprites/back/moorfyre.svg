@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- liquid fire body rear -->
+  <path d="M64,32 Q80,40 84,58 Q88,76 78,96 Q70,106 64,108 Q58,106 50,96 Q40,76 44,58 Q48,40 64,32"
+        fill="#1A3828" opacity="0.85"/>
+  <path d="M64,36 Q76,44 80,58 Q84,74 74,92 Q68,102 64,104 Q60,102 54,92 Q44,74 48,58 Q52,44 64,36"
+        fill="#1C3E2C"/>
+  <!-- flame wisps from back -->
+  <path d="M54,36 Q50,24 54,14" fill="#40C8A0" opacity="0.45"/>
+  <path d="M64,32 Q62,18 66,10" fill="#38B888" opacity="0.5"/>
+  <path d="M74,36 Q78,24 74,14" fill="#40C8A0" opacity="0.45"/>
+  <!-- spine glow -->
+  <line x1="64" y1="36" x2="64" y2="104" stroke="#60C098" stroke-width="2" opacity="0.25"/>
+  <!-- arm wisps rear -->
+  <path d="M44,58 Q34,52 30,46" stroke="#1C3E2C" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M84,58 Q94,52 98,46" stroke="#1C3E2C" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <!-- dripping base -->
+  <path d="M52,104 Q50,114 52,120" stroke="#1A3828" stroke-width="3" fill="none" opacity="0.4"/>
+  <path d="M76,104 Q78,114 76,120" stroke="#1A3828" stroke-width="3" fill="none" opacity="0.4"/>
+  
+</svg>

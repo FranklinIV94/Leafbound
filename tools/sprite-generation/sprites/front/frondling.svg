@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- round compact body grub-like -->
+  <ellipse cx="64" cy="74" rx="22" ry="18" fill="#2A3818"/>
+  <ellipse cx="64" cy="72" rx="18" ry="14" fill="#384820"/>
+  <!-- ribbed segments -->
+  <path d="M46,74 Q64,80 82,74" stroke="#1E2C10" stroke-width="1.5" fill="none"/>
+  <path d="M48,80 Q64,86 80,80" stroke="#1E2C10" stroke-width="1.5" fill="none"/>
+  <!-- fern frond wings -->
+  <path d="M46,68 Q24,60 12,44 Q30,52 48,60" fill="#38A078" stroke="#1E4430" stroke-width="1"/>
+  <path d="M82,68 Q104,60 116,44 Q98,52 80,60" fill="#38A078" stroke="#1E4430" stroke-width="1"/>
+  <path d="M44,72 Q20,68 10,58 Q28,64 46,68" fill="#2A6848" opacity="0.8"/>
+  <path d="M84,72 Q108,68 118,58 Q100,64 82,68" fill="#2A6848" opacity="0.8"/>
+  <!-- head section -->
+  <ellipse cx="64" cy="60" rx="14" ry="10" fill="#2A3818"/>
+  <circle cx="58" cy="58" r="3" fill="#1A2810"/>
+  <circle cx="70" cy="58" r="3" fill="#1A2810"/>
+  <circle cx="58" cy="58" r="1.5" fill="#3A8C28" filter="url(#glow)"/>
+  <circle cx="70" cy="58" r="1.5" fill="#3A8C28" filter="url(#glow)"/>
+  <!-- tiny feeding legs -->
+  <rect x="52" y="90" width="4" height="6" rx="2" fill="#1E2C10"/>
+  <rect x="60" y="92" width="4" height="6" rx="2" fill="#1E2C10"/>
+  <rect x="64" y="92" width="4" height="6" rx="2" fill="#1E2C10"/>
+  <rect x="72" y="90" width="4" height="6" rx="2" fill="#1E2C10"/>
+  
+</svg>

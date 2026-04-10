@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- impossible floating crystal cluster -->
+  <!-- main shard -->
+  <polygon points="64,14 80,48 74,90 54,90 48,48" fill="#2A1828" stroke="#B03050" stroke-width="1" opacity="0.9"/>
+  <!-- secondary shards: jagged impossible geometry -->
+  <polygon points="40,30 52,44 46,72 32,64" fill="#221424" stroke="#B03050" stroke-width="0.8" opacity="0.7"/>
+  <polygon points="88,28 96,62 82,70 76,44" fill="#221424" stroke="#B03050" stroke-width="0.8" opacity="0.7"/>
+  <polygon points="50,70 58,58 68,58 78,70 72,96 56,96" fill="#1E1220" stroke="#B03050" stroke-width="0.8"/>
+  <!-- glowing seam lines -->
+  <line x1="64" y1="18" x2="64" y2="86" stroke="#B03050" stroke-width="2" filter="url(#glow)" opacity="0.7"/>
+  <line x1="46" y1="48" x2="82" y2="48" stroke="#B03050" stroke-width="1.5" filter="url(#glow)" opacity="0.5"/>
+  <line x1="50" y1="70" x2="78" y2="70" stroke="#B03050" stroke-width="1" filter="url(#glow)" opacity="0.5"/>
+  <!-- eyes: glowing fracture nodes -->
+  <circle cx="54" cy="52" r="4" fill="#B03050" filter="url(#glow)"/>
+  <circle cx="74" cy="52" r="4" fill="#B03050" filter="url(#glow)"/>
+  <circle cx="54" cy="52" r="1.5" fill="#FFD0E0"/>
+  <circle cx="74" cy="52" r="1.5" fill="#FFD0E0"/>
+  <!-- floating debris -->
+  <rect x="24" y="44" width="5" height="5" fill="#2A1828" opacity="0.6" transform="rotate(15 26 46)"/>
+  <rect x="98" y="40" width="4" height="4" fill="#2A1828" opacity="0.5" transform="rotate(-20 100 42)"/>
+  <rect x="30" y="80" width="3" height="3" fill="#2A1828" opacity="0.4" transform="rotate(30 31 81)"/>
+  
+</svg>

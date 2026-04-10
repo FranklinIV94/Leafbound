@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- serpentine body rear -->
+  <path d="M64,38 Q76,42 80,56 Q84,70 78,86 Q72,98 64,102 Q56,98 50,86 Q44,70 48,56 Q52,42 64,38"
+        fill="#2A2228"/>
+  <path d="M64,42 Q72,46 76,56 Q80,68 74,84 Q68,94 64,98 Q60,94 54,84 Q48,68 52,56 Q56,46 64,42"
+        fill="#302830"/>
+  <!-- lava seams rear -->
+  <path d="M54,50 Q56,62 52,74" stroke="#C84E28" stroke-width="1.2" fill="none" opacity="0.5"/>
+  <path d="M74,50 Q72,62 76,74" stroke="#C84E28" stroke-width="1.2" fill="none" opacity="0.5"/>
+  <!-- spine ridge -->
+  <line x1="64" y1="38" x2="64" y2="96" stroke="#C84E28" stroke-width="2" opacity="0.3"/>
+  <!-- back of head -->
+  <path d="M52,36 Q58,26 64,22 Q70,26 76,36" fill="#342A30"/>
+  <!-- split tail from rear — more prominent -->
+  <path d="M56,98 Q48,108 42,116 Q46,114 44,124" stroke="#2A2228" stroke-width="4" fill="none"/>
+  <path d="M72,98 Q80,108 86,116 Q82,114 84,124" stroke="#2A2228" stroke-width="4" fill="none"/>
+  <path d="M42,116 Q40,120 44,126" fill="#C84E28" filter="url(#glow)" opacity="0.7"/>
+  <path d="M86,116 Q88,120 84,126" fill="#C84E28" filter="url(#glow)" opacity="0.7"/>
+  
+</svg>

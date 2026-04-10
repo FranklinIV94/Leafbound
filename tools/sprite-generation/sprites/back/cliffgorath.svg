@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- massive body rear -->
+  <ellipse cx="64" cy="76" rx="44" ry="28" fill="#3A3228"/>
+  <ellipse cx="64" cy="72" rx="40" ry="26" fill="#464036"/>
+  <!-- strata rear -->
+  <path d="M30,68 Q48,64 64,68 Q80,64 98,68" stroke="#342E24" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <path d="M32,78 Q50,74 64,78 Q78,74 96,78" stroke="#342E24" stroke-width="1.2" fill="none" opacity="0.4"/>
+  <!-- spine ridge: raised stone plates -->
+  <ellipse cx="52" cy="60" rx="5" ry="3" fill="#5A5044"/>
+  <ellipse cx="64" cy="58" rx="6" ry="4" fill="#5A5044"/>
+  <ellipse cx="76" cy="60" rx="5" ry="3" fill="#5A5044"/>
+  <!-- back of head -->
+  <path d="M44,52 Q52,38 64,32 Q76,38 84,52" fill="#4A4036"/>
+  <!-- horns from rear -->
+  <path d="M44,48 Q36,38 30,30 Q26,24 22,28" stroke="#5A5044" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M84,48 Q92,38 98,30 Q102,24 106,28" stroke="#5A5044" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- tail: short, rocky stub -->
+  <path d="M64,54 Q60,48 56,46" stroke="#4A4036" stroke-width="6" fill="none" stroke-linecap="round"/>
+  <!-- legs rear -->
+  <rect x="28" y="92" width="14" height="22" rx="4" fill="#3A3228"/>
+  <rect x="86" y="92" width="14" height="22" rx="4" fill="#3A3228"/>
+  <!-- hooves rear -->
+  <rect x="28" y="110" width="14" height="4" rx="1" fill="#1E1A14"/>
+  <rect x="86" y="110" width="14" height="4" rx="1" fill="#1E1A14"/>
+  
+</svg>

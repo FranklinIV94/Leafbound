@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- body rear -->
+  <ellipse cx="64" cy="72" rx="30" ry="22" fill="#3A3430"/>
+  <ellipse cx="64" cy="70" rx="26" ry="18" fill="#444038"/>
+  <!-- spine line -->
+  <line x1="64" y1="44" x2="64" y2="88" stroke="#3A3430" stroke-width="3"/>
+  <!-- tail: docked short -->
+  <path d="M64,52 Q68,44 72,42" stroke="#484040" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <!-- rear legs -->
+  <rect x="38" y="86" width="12" height="22" rx="3" fill="#3A3430"/>
+  <rect x="78" y="86" width="12" height="22" rx="3" fill="#3A3430"/>
+  <!-- chemical scar rear -->
+  <path d="M50,66 Q54,74 48,80" stroke="#706060" stroke-width="1.5" fill="none" opacity="0.4"/>
+  <!-- back of head -->
+  <ellipse cx="64" cy="44" rx="18" ry="12" fill="#484040"/>
+  <!-- ears rear -->
+  <polygon points="48,38 44,24 52,36" fill="#484040"/>
+  <polygon points="80,38 84,24 76,36" fill="#484040"/>
+  <!-- collar rear -->
+  <rect x="48" y="58" width="32" height="4" rx="2" fill="#2A1810"/>
+  
+</svg>
