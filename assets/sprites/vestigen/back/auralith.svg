@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- monolith rear -->
+  <polygon points="42,108 36,72 46,46 58,38 64,34 70,38 82,46 92,72 86,108" fill="#2C1830"/>
+  <polygon points="46,106 40,72 50,50 60,42 64,38 68,42 78,50 88,72 82,106" fill="#341A38"/>
+  <!-- rear facets -->
+  <polygon points="58,40 64,36 64,78 54,76" fill="#3A2040" opacity="0.5"/>
+  <polygon points="70,40 64,36 64,78 74,76" fill="#422648" opacity="0.4"/>
+  <!-- rear rune glow -->
+  <path d="M50,58 L58,52 L64,58 L70,52 L78,58" stroke="#D070A0" stroke-width="1.2" fill="none" filter="url(#glow)" opacity="0.4"/>
+  <path d="M48,76 L56,70 L64,76 L72,70 L80,76" stroke="#D070A0" stroke-width="1" fill="none" filter="url(#glow)" opacity="0.35"/>
+  <!-- spine glow -->
+  <line x1="64" y1="38" x2="64" y2="106" stroke="#D070A0" stroke-width="2" opacity="0.25"/>
+  
+</svg>

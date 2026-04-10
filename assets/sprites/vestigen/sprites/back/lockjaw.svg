@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- body rear -->
+  <rect x="36" y="50" width="56" height="48" rx="4" fill="#4A4A54"/>
+  <rect x="40" y="54" width="48" height="40" rx="2" fill="#3A3A44"/>
+  <!-- panel lines rear -->
+  <line x1="64" y1="54" x2="64" y2="92" stroke="#2A2A34" stroke-width="2"/>
+  <line x1="40" y1="74" x2="88" y2="74" stroke="#2A2A34" stroke-width="1.5"/>
+  <!-- back plate rivets -->
+  <circle cx="48" cy="62" r="2" fill="#5A5A64"/>
+  <circle cx="80" cy="62" r="2" fill="#5A5A64"/>
+  <circle cx="48" cy="84" r="2" fill="#5A5A64"/>
+  <circle cx="80" cy="84" r="2" fill="#5A5A64"/>
+  <!-- back of jaw -->
+  <rect x="40" y="42" width="48" height="10" rx="3" fill="#50505A"/>
+  <!-- pillar legs rear -->
+  <rect x="40" y="96" width="14" height="18" rx="3" fill="#4A4A54"/>
+  <rect x="74" y="96" width="14" height="18" rx="3" fill="#4A4A54"/>
+  
+</svg>

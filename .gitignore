@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Environment
+.env
+.env.local
+
+# Build output
+dist/
+out/
+build/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+crash_log*.txt
+npm-debug.log*
+
+# Electron smoke test artifacts
+smoke_capture*.png
+smoke_field*.png
+smoke_*.log
+
+# Scratch / temp files
+tmp_*
+*.tmp
+
+# User save data
+saves/
+
+# Window captures / screenshots at repo root (keep atlas_*_labeled.png)
+window_capture.png
+
+# Cartridge / ROM dumps (large, user-specific)
+*.SD
+*.sd
+*.gba
+*.gb
+*.nds
+
+# Claude Code session state
+.claude/

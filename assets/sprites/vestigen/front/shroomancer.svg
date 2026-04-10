@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- gaunt upright body -->
+  <path d="M64,48 Q74,52 78,68 Q80,84 74,104 L54,104 Q48,84 50,68 Q54,52 64,48"
+        fill="#1C1810"/>
+  <path d="M64,52 Q72,56 74,68 Q76,82 72,100 L56,100 Q52,82 54,68 Q58,56 64,52"
+        fill="#241E14"/>
+  <!-- mycelium fingers: long, spindly -->
+  <path d="M50,72 L36,64 L30,68 L26,62 L22,66" stroke="#1C1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M78,72 L92,64 L98,68 L102,62 L106,66" stroke="#1C1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <!-- finger tip glow -->
+  <circle cx="22" cy="66" r="2" fill="#3A8C28" filter="url(#glow)" opacity="0.5"/>
+  <circle cx="106" cy="66" r="2" fill="#3A8C28" filter="url(#glow)" opacity="0.5"/>
+  <!-- split crown-cap mushroom head -->
+  <path d="M36,46 Q40,18 64,12 Q88,18 92,46" fill="#2A2218"/>
+  <!-- split down the middle -->
+  <line x1="64" y1="14" x2="64" y2="46" stroke="#0E0C08" stroke-width="2"/>
+  <!-- cap left half -->
+  <path d="M38,44 Q42,20 64,14" fill="#322A1C" opacity="0.7"/>
+  <!-- toxic bioluminescent lining under cap -->
+  <path d="M40,46 Q52,42 64,46 Q76,42 88,46" fill="none" stroke="#3A8C28" stroke-width="2" filter="url(#glow)" opacity="0.6"/>
+  <!-- gill lines under cap -->
+  <line x1="44" y1="44" x2="48" y2="38" stroke="#3A8C28" stroke-width="0.8" opacity="0.4"/>
+  <line x1="52" y1="44" x2="54" y2="36" stroke="#3A8C28" stroke-width="0.8" opacity="0.4"/>
+  <line x1="76" y1="44" x2="74" y2="36" stroke="#3A8C28" stroke-width="0.8" opacity="0.4"/>
+  <line x1="84" y1="44" x2="80" y2="38" stroke="#3A8C28" stroke-width="0.8" opacity="0.4"/>
+  <!-- face: hollow, necromantic -->
+  <ellipse cx="64" cy="40" rx="10" ry="8" fill="#1A1610"/>
+  <!-- eyes: sunken, glowing -->
+  <circle cx="58" cy="38" r="3" fill="#0C0A06"/>
+  <circle cx="70" cy="38" r="3" fill="#0C0A06"/>
+  <circle cx="58" cy="38" r="1.5" fill="#3A8C28" filter="url(#glow)"/>
+  <circle cx="70" cy="38" r="1.5" fill="#3A8C28" filter="url(#glow)"/>
+  <!-- thin legs -->
+  <rect x="54" y="100" width="6" height="16" rx="1" fill="#1C1810"/>
+  <rect x="68" y="100" width="6" height="16" rx="1" fill="#1C1810"/>
+  <!-- spore particles -->
+  <circle cx="38" cy="50" r="1.5" fill="#3A8C28" opacity="0.3"/>
+  <circle cx="90" cy="48" r="1" fill="#3A8C28" opacity="0.25"/>
+  <circle cx="44" cy="56" r="1" fill="#3A8C28" opacity="0.2"/>
+  <circle cx="86" cy="54" r="1.2" fill="#3A8C28" opacity="0.2"/>
+  
+</svg>

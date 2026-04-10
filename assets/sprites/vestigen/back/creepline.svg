@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- segmented body rear -->
+  <ellipse cx="64" cy="60" rx="18" ry="12" fill="#2A3020"/>
+  <ellipse cx="56" cy="68" rx="14" ry="10" fill="#283018"/>
+  <ellipse cx="72" cy="68" rx="14" ry="10" fill="#283018"/>
+  <ellipse cx="48" cy="76" rx="12" ry="8" fill="#243014"/>
+  <ellipse cx="80" cy="76" rx="12" ry="8" fill="#243014"/>
+  <!-- segment lines -->
+  <line x1="56" y1="56" x2="72" y2="56" stroke="#1E2810" stroke-width="2"/>
+  <line x1="48" y1="64" x2="80" y2="64" stroke="#1E2810" stroke-width="1.5"/>
+  <!-- cable legs rear -->
+  <path d="M40,72 L26,84" stroke="#1E2810" stroke-width="2" fill="none"/>
+  <path d="M36,78 L20,92" stroke="#1E2810" stroke-width="2" fill="none"/>
+  <path d="M88,72 L102,84" stroke="#1E2810" stroke-width="2" fill="none"/>
+  <path d="M92,78 L108,92" stroke="#1E2810" stroke-width="2" fill="none"/>
+  <!-- tail segments trailing -->
+  <ellipse cx="42" cy="84" rx="8" ry="6" fill="#1E2810"/>
+  <ellipse cx="86" cy="84" rx="8" ry="6" fill="#1E2810"/>
+  <!-- back of head -->
+  <path d="M56,48 L64,40 L72,48 L68,56 L60,56 Z" fill="#344028"/>
+  
+</svg>

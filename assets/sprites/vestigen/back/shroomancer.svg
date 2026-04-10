@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- gaunt body rear -->
+  <path d="M64,50 Q72,54 76,68 Q78,82 72,102 L56,102 Q50,82 52,68 Q56,54 64,50"
+        fill="#1C1810"/>
+  <path d="M64,54 Q70,58 72,68 Q74,80 70,98 L58,98 Q54,80 56,68 Q60,58 64,54"
+        fill="#221C12"/>
+  <!-- crown-cap rear: dome shape -->
+  <path d="M38,46 Q42,20 64,14 Q86,20 90,46" fill="#2A2218"/>
+  <!-- split -->
+  <line x1="64" y1="16" x2="64" y2="46" stroke="#0E0C08" stroke-width="2"/>
+  <!-- bioluminescent lining rear -->
+  <path d="M42,46 Q53,42 64,46 Q75,42 86,46" fill="none" stroke="#3A8C28" stroke-width="1.5" filter="url(#glow)" opacity="0.5"/>
+  <!-- mycelium arms rear -->
+  <path d="M52,70 L38,62 L32,66" stroke="#1C1810" stroke-width="2" fill="none"/>
+  <path d="M76,70 L90,62 L96,66" stroke="#1C1810" stroke-width="2" fill="none"/>
+  <!-- spine line -->
+  <line x1="64" y1="46" x2="64" y2="100" stroke="#3A8C28" stroke-width="1.5" opacity="0.2"/>
+  <!-- legs rear -->
+  <rect x="56" y="98" width="5" height="14" rx="1" fill="#1C1810"/>
+  <rect x="67" y="98" width="5" height="14" rx="1" fill="#1C1810"/>
+  
+</svg>

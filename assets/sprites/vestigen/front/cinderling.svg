@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- small salamander body -->
+  <ellipse cx="64" cy="72" rx="22" ry="14" fill="#3A3438"/>
+  <ellipse cx="64" cy="70" rx="18" ry="11" fill="#484044"/>
+  <!-- ember crack lines -->
+  <path d="M50,66 Q54,72 48,76" stroke="#C84E28" stroke-width="1.5" fill="none" opacity="0.7"/>
+  <path d="M78,64 Q74,70 80,74" stroke="#C84E28" stroke-width="1.5" fill="none" opacity="0.7"/>
+  <path d="M60,62 L62,72 L58,78" stroke="#C84E28" stroke-width="1" fill="none" opacity="0.5"/>
+  <!-- small splayed legs -->
+  <path d="M44,76 L32,86 L28,84 L30,80 L34,82" fill="#3A3438" stroke="#2E282C" stroke-width="0.8"/>
+  <path d="M84,76 L96,86 L100,84 L98,80 L94,82" fill="#3A3438" stroke="#2E282C" stroke-width="0.8"/>
+  <path d="M48,80 L38,92 L36,90" fill="#3A3438" stroke="#2E282C" stroke-width="0.8"/>
+  <path d="M80,80 L90,92 L92,90" fill="#3A3438" stroke="#2E282C" stroke-width="0.8"/>
+  <!-- head: rounded lizard -->
+  <ellipse cx="64" cy="56" rx="14" ry="10" fill="#484044"/>
+  <ellipse cx="64" cy="54" rx="10" ry="7" fill="#504848"/>
+  <!-- eyes: bright orange with black sclera -->
+  <circle cx="56" cy="52" r="4" fill="#0A0808"/>
+  <circle cx="72" cy="52" r="4" fill="#0A0808"/>
+  <circle cx="57" cy="51" r="2" fill="#C84E28" filter="url(#glow)"/>
+  <circle cx="73" cy="51" r="2" fill="#C84E28" filter="url(#glow)"/>
+  <!-- tail-flame -->
+  <path d="M64,84 Q60,92 56,98 Q62,94 64,100 Q66,94 72,98 Q68,92 64,84" fill="#C84E28" filter="url(#glow)"/>
+  <path d="M64,88 Q62,94 60,96 Q64,92 64,98 Q64,92 68,96 Q66,94 64,88" fill="#FFA040"/>
+  <path d="M64,92 Q63,96 64,98 Q65,96 64,92" fill="#FFE080"/>
+  
+</svg>

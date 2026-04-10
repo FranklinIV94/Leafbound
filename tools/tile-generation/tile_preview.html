@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sovereign Chain — Tile Atlas Preview</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#0a0a0e; color:#c8c4bc; font-family:'Courier New',monospace; overflow-x:hidden; }
+  
+  .header { padding:20px 28px 12px; border-bottom:1px solid #1a1a22; display:flex; align-items:baseline; gap:16px; }
+  .header h1 { font-size:14px; letter-spacing:3px; text-transform:uppercase; color:#c9a227; }
+  .header .sub { font-size:11px; color:#6a6860; }
+  
+  .controls { padding:10px 28px; display:flex; gap:16px; align-items:center; border-bottom:1px solid #1a1a22; }
+  .controls label { font-size:11px; color:#6a6860; text-transform:uppercase; letter-spacing:1px; }
+  .controls select, .controls input { background:#14141a; border:1px solid #2a2a32; color:#c8c4bc; padding:4px 8px; font-family:inherit; font-size:12px; }
+  
+  .main { display:flex; height:calc(100vh - 90px); }
+  
+  .catalog { flex:1; overflow-y:auto; padding:20px 28px; }
+  .cat-group { margin-bottom:24px; }
+  .cat-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#c9a227; margin-bottom:10px; padding-bottom:4px; border-bottom:1px solid #1a1820; }
+  .tile-row { display:flex; flex-wrap:wrap; gap:6px; }
+  .tile-card { 
+    background:#111118; border:1px solid #1a1a22; padding:6px; cursor:pointer; transition:border-color 0.15s;
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+  }
+  .tile-card:hover { border-color:#c9a227; }
+  .tile-card.selected { border-color:#c9a227; background:#18181f; }
+  .tile-card canvas { image-rendering:pixelated; }
+  .tile-card .tname { font-size:9px; color:#6a6860; text-transform:uppercase; letter-spacing:1px; }
+  
+  .inspector { 
+    width:340px; border-left:1px solid #1a1a22; padding:20px; display:flex; flex-direction:column; gap:16px;
+    background:#0c0c12; overflow-y:auto;
+  }
+  .insp-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:#c9a227; }
+  .insp-mag { display:flex; justify-content:center; background:#08080c; border:1px solid #1a1a22; padding:12px; }
+  .insp-mag canvas { image-rendering:pixelated; }
+  .insp-info { font-size:11px; color:#6a6860; line-height:1.6; }
+  .insp-info span { color:#c8c4bc; }
+  
+  .sample-map { background:#08080c; border:1px solid #1a1a22; padding:8px; }
+  .sample-map canvas { image-rendering:pixelated; display:block; margin:0 auto; }
+  
+  .code-out { font-size:10px; color:#508030; background:#0a0c08; border:1px solid #1a2218; padding:8px; max-height:160px; overflow-y:auto; white-space:pre; line-height:1.4; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>Tile Atlas</h1>
+  <div class="sub">Sovereign Chain — Environment Tile Preview</div>
+</div>
+<div class="controls">
+  <label>Speed</label>
+  <input type="range" id="speed" min="0" max="3" value="1" step="1">
+  <label>Zoom</label>
+  <select id="zoom"><option value="3">3×</option><option value="4">4×</option><option value="5" selected>5×</option><option value="6">6×</option><option value="8">8×</option></select>
+  <label style="margin-left:auto">Tick: <span id="tickNum">0</span></label>
+</div>
+<div class="main">
+  <div class="catalog" id="catalog"></div>
+  <div class="inspector">
+    <div class="insp-label">Inspector</div>
+    <div class="insp-mag"><canvas id="magCV"></canvas></div>
+    <div class="insp-info" id="inspInfo">Click a tile to inspect</div>
+    <div class="insp-label">Sample Strip</div>
+    <div class="sample-map"><canvas id="stripCV" width="320" height="120"></canvas></div>
+    <div class="insp-label">Draw Code</div>
+    <div class="code-out" id="codeOut">// select a tile</div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+const TS = 40;
+let tick = 0;
+let selectedTile = null;
+
+// ── PALETTE ─────────────────────────────────────────────────────────
+const P = {
+  floor:'#252328', wall:'#111015', wall_hi:'#2a2530',
+  road:'#1E1D22', road_line:'#17161B',
+  grass:'#263218', grass_hi:'#324020',
+  garden:'#2A3A1E', garden_hi:'#3A5028',
+  door:'#2E1E0E', door_hi:'#4A3218',
+  lamp:'#1E1C22', lamp_glow:'#C8A840',
+  water:'#12202E', water_hi:'#182A3E',
+  carpet:'#2A1218',
+  red:'#B03020', teal:'#307A6A',
+};
+
+// ── TILE REGISTRY ───────────────────────────────────────────────────
+const TILES = {
+  // ─── CORE (refreshed) ───
+  FLOOR:   { id:0,  cat:'core', desc:'Interior/paved surface with subtle grit texture' },
+  WALL:    { id:1,  cat:'core', desc:'Brick wall with mortar lines and highlight cap' },
+  DOOR:    { id:2,  cat:'core', desc:'Enterable doorway with frame and dark interior' },
+  GRASS:   { id:3,  cat:'core', desc:'Tall grass — animated sway, encounter zone' },
+  ROAD:    { id:4,  cat:'core', desc:'Paved road with lane dividers and gutter detail' },
+  GARDEN:  { id:5,  cat:'core', desc:'Low garden bed with scattered plant dots' },
+  LAMP:    { id:6,  cat:'core', desc:'Street lamp with animated radial glow' },
+  WATER:   { id:7,  cat:'core', desc:'Deep water with animated wave highlights' },
+  CARPET:  { id:8,  cat:'core', desc:'Interior carpet with border pattern' },
+  COUNTER: { id:9,  cat:'core', desc:'Service counter with reflective top edge' },
+  VINE:    { id:11, cat:'core', desc:'Overgrown vine tile with animated tendrils' },
+  GATE:    { id:12, cat:'core', desc:'Locked iron gate with vertical bars and red stripe' },
+
+  // ─── STRUCTURES ───
+  RUBBLE:    { id:13, cat:'struct', desc:'Collapsed debris — broken concrete chunks and dust' },
+  FENCE:     { id:14, cat:'struct', desc:'Chain-link fence, non-walkable barrier' },
+  CRATE:     { id:15, cat:'struct', desc:'Wooden cargo crate with plank detail and shadow' },
+  SIGN:      { id:16, cat:'struct', desc:'Readable signpost on road base' },
+  ROOF:      { id:17, cat:'struct', desc:'Flat rooftop surface with drainage lines' },
+  SCAFFOLD:  { id:18, cat:'struct', desc:'Metal construction scaffolding frame' },
+  BRICK_ALT: { id:19, cat:'struct', desc:'Exposed brick — rougher than wall, overgrown hints' },
+  WINDOW:    { id:20, cat:'struct', desc:'Building window — dark glass with faint interior glow' },
+
+  // ─── INDUSTRIAL ───
+  PIPE_H:  { id:21, cat:'indust', desc:'Horizontal pipe running across tile' },
+  PIPE_V:  { id:22, cat:'indust', desc:'Vertical pipe running down tile' },
+  GRATE:   { id:23, cat:'indust', desc:'Metal drainage grate with dark void below' },
+  VENT:    { id:24, cat:'indust', desc:'Steam vent — animated puff cycle' },
+  BARREL:  { id:25, cat:'indust', desc:'Metal storage barrel with band detail' },
+  RAIL:    { id:26, cat:'indust', desc:'Tram/rail tracks with crossties' },
+
+  // ─── TERRAIN ───
+  MUD:     { id:27, cat:'terrain', desc:'Muddy trail surface with footprint impressions' },
+  PUDDLE:  { id:28, cat:'terrain', desc:'Reflective puddle on road — animated shimmer' },
+  BRIDGE:  { id:29, cat:'terrain', desc:'Wooden plank bridge surface with gaps' },
+  GRAVEL:  { id:30, cat:'terrain', desc:'Loose gravel path — varied stone dots' },
+  CLIFF:   { id:31, cat:'terrain', desc:'Rock cliff edge — non-walkable, layered stone' },
+  SAND:    { id:32, cat:'terrain', desc:'Sandy ground with subtle wind ripples' },
+};
+
+const CAT_LABELS = {
+  core: 'Core Tiles (Refreshed)',
+  struct: 'Structures & Buildings',
+  indust: 'Industrial',
+  terrain: 'Terrain & Paths',
+};
+
+// ── SEEDED HASH for tile variation ──────────────────────────────────
+function thash(tx, ty, seed) {
+  let h = (tx * 374761 + ty * 668265 + (seed||0) * 982451) & 0xFFFFFF;
+  h = ((h >> 16) ^ h) * 0x45d9f3b;
+  return ((h >> 16) ^ h) & 0xFF;
+}
+
+// ── TILE DRAW FUNCTIONS ─────────────────────────────────────────────
+function drawTile(cx, tx, ty, tileId, sx, sy) {
+  const s = TS;
+
+  switch(tileId) {
+
+    // ── FLOOR (refreshed) ──
+    case 0: {
+      cx.fillStyle='#252328'; cx.fillRect(sx,sy,s,s);
+      // grit particles — more variety
+      cx.fillStyle='rgba(0,0,0,0.22)';
+      for(let i=0;i<6;i++){
+        const px=thash(tx,ty,i)%36, py=thash(ty,tx,i+50)%36;
+        cx.fillRect(sx+2+px,sy+2+py, (i%3===0)?2:1, 1);
+      }
+      // subtle tile edge groove
+      cx.fillStyle='rgba(0,0,0,0.12)';
+      cx.fillRect(sx,sy+s-1,s,1); cx.fillRect(sx+s-1,sy,1,s);
+      cx.fillStyle='rgba(255,255,255,0.03)';
+      cx.fillRect(sx,sy,s,1); cx.fillRect(sx,sy,1,s);
+      break;
+    }
+
+    // ── WALL (refreshed) ──
+    case 1: {
+      cx.fillStyle='#111015'; cx.fillRect(sx,sy,s,s);
+      // top highlight cap
+      cx.fillStyle='#2a2530'; cx.fillRect(sx,sy,s,3);
+      // mortar grid — offset brick pattern
+      cx.fillStyle='rgba(255,255,255,0.035)';
+      const rowH = 10;
+      for(let r=0; r<4; r++){
+        const ry = sy + 3 + r*rowH;
+        cx.fillRect(sx, ry, s, 1); // horizontal mortar
+        const off = (r%2===0) ? 0 : s/2;
+        cx.fillRect(sx + ((off + s/2) % s), ry - rowH + 1, 1, rowH); // vertical mortar
+        cx.fillRect(sx + (off % s || s) - 1, ry - rowH + 1, 1, rowH);
+      }
+      // surface variation
+      for(let i=0;i<3;i++){
+        const bx=thash(tx,ty,i+10)%34, by=thash(ty,tx,i+20)%30+4;
+        cx.fillStyle='rgba(255,255,255,0.02)';
+        cx.fillRect(sx+3+bx, sy+by, 3, 2);
+      }
+      break;
+    }
+
+    // ── DOOR (refreshed) ──
+    case 2: {
+      cx.fillStyle='#2E1E0E'; cx.fillRect(sx,sy,s,s);
+      // door frame
+      cx.fillStyle='#4A3218';
+      cx.fillRect(sx+8,sy,24,s*0.78);
+      // dark interior
+      cx.fillStyle='rgba(4,3,6,0.85)';
+      cx.fillRect(sx+11,sy+2,18,s*0.74);
+      // frame posts and lintel
+      cx.fillStyle='#4A3218';
+      cx.fillRect(sx+8,sy,3,s*0.78); cx.fillRect(sx+29,sy,3,s*0.78);
+      cx.fillRect(sx+8,sy,24,3);
+      // doorknob
+      cx.fillStyle='#8A7040';
+      cx.fillRect(sx+25,sy+16,2,2);
+      // threshold
+      cx.fillStyle='#3A2610';
+      cx.fillRect(sx+8,sy+Math.floor(s*0.76),24,3);
+      break;
+    }
+
+    // ── GRASS (refreshed) ──
+    case 3: {
+      cx.fillStyle='#263218'; cx.fillRect(sx,sy,s,s);
+      // ground variation
+      cx.fillStyle='#2a3620';
+      for(let i=0;i<4;i++){
+        const gx=thash(tx,ty,i+30)%32, gy=thash(ty,tx,i+40)%14+22;
+        cx.fillRect(sx+4+gx, sy+gy, 3, 2);
+      }
+      // animated grass blades — more variety
+      const ph = (tick * 0.05 + tx * 0.7 + ty * 0.5);
+      cx.fillStyle='#324020';
+      for(let i=0;i<6;i++){
+        const bx = sx + 2 + (thash(tx,ty,i+60)%34);
+        const bh = 5 + (thash(tx,ty,i+70)%4) + Math.sin(ph + i*1.1)*2;
+        const lean = Math.sin(ph + i*0.8)*1.5;
+        cx.fillRect(bx + lean, sy + s - bh - 2, 2, bh);
+      }
+      // darker blade tips
+      cx.fillStyle='#3a4c28';
+      for(let i=0;i<3;i++){
+        const bx = sx + 5 + (thash(tx,ty,i+80)%30);
+        const bh = 3 + Math.sin(ph + i*1.5)*1;
+        cx.fillRect(bx + Math.sin(ph+i)*1, sy + s - bh - 8, 1, bh);
+      }
+      break;
+    }
+
+    // ── ROAD (refreshed) ──
+    case 4: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // asphalt texture
+      cx.fillStyle='rgba(0,0,0,0.15)';
+      for(let i=0;i<5;i++){
+        const rx=thash(tx,ty,i+90)%36, ry=thash(ty,tx,i+100)%36;
+        cx.fillRect(sx+2+rx, sy+2+ry, 2, 1);
+      }
+      // lane line (dashed)
+      cx.fillStyle='#17161B';
+      if(ty%2===0) cx.fillRect(sx+18, sy, 4, s);
+      // gutter edges
+      cx.fillStyle='rgba(255,255,255,0.025)';
+      cx.fillRect(sx, sy, 1, s);
+      cx.fillRect(sx+s-1, sy, 1, s);
+      break;
+    }
+
+    // ── GARDEN (refreshed) ──
+    case 5: {
+      cx.fillStyle='#2A3A1E'; cx.fillRect(sx,sy,s,s);
+      // soil texture
+      cx.fillStyle='#243216';
+      for(let i=0;i<4;i++){
+        const px=thash(tx,ty,i+110)%30, py=thash(ty,tx,i+120)%30;
+        cx.fillRect(sx+5+px, sy+5+py, 4, 2);
+      }
+      // plants — varied sizes
+      cx.fillStyle='#3A5028';
+      for(let i=0;i<4;i++){
+        const px=thash(tx,ty,i+130)%28+4, py=thash(ty,tx,i+140)%28+4;
+        const sz=2+(thash(tx,ty,i+150)%2);
+        cx.fillRect(sx+px, sy+py, sz, sz);
+      }
+      // occasional flower dot
+      if(thash(tx,ty,200)%5===0){
+        cx.fillStyle='#C05890';
+        const fx=thash(tx,ty,210)%26+7, fy=thash(ty,tx,220)%26+7;
+        cx.fillRect(sx+fx, sy+fy, 2, 2);
+      }
+      break;
+    }
+
+    // ── LAMP (refreshed) ──
+    case 6: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // glow — animated pulse
+      const gp = 0.35 + Math.sin(tick*0.04)*0.1;
+      const gr = cx.createRadialGradient(sx+s/2, sy+6, 0, sx+s/2, sy+6, 34);
+      gr.addColorStop(0, `rgba(200,168,64,${gp*0.5})`);
+      gr.addColorStop(0.6, `rgba(200,168,64,${gp*0.12})`);
+      gr.addColorStop(1, 'rgba(0,0,0,0)');
+      cx.fillStyle=gr; cx.fillRect(sx-10,sy-10,s+20,s+12);
+      // pole
+      cx.fillStyle='#1E1C22'; cx.fillRect(sx+s/2-2, sy+10, 4, s-10);
+      cx.fillStyle='rgba(255,255,255,0.06)'; cx.fillRect(sx+s/2-1, sy+10, 1, s-10);
+      // lamp head
+      cx.fillStyle='#2E2820'; cx.fillRect(sx+s/2-8, sy+4, 16, 8);
+      // bulb
+      cx.fillStyle='rgba(220,190,80,0.9)'; cx.fillRect(sx+s/2-3, sy+5, 6, 6);
+      // base plate
+      cx.fillStyle='#2A2428'; cx.fillRect(sx+s/2-5, sy+s-4, 10, 4);
+      break;
+    }
+
+    // ── WATER (refreshed) ──
+    case 7: {
+      cx.fillStyle='#12202E'; cx.fillRect(sx,sy,s,s);
+      // depth variation
+      cx.fillStyle='#0E1A26';
+      for(let i=0;i<3;i++){
+        const wx=thash(tx,ty,i+230)%28, wy=thash(ty,tx,i+240)%24;
+        cx.fillRect(sx+6+wx, sy+8+wy, 8, 4);
+      }
+      // animated wave highlights
+      const wp = tick * 0.03;
+      cx.fillStyle='#182A3E';
+      for(let i=0;i<3;i++){
+        const wy = sy + 6 + i*12 + Math.sin(wp + tx*0.5 + i*1.2)*3;
+        const ww = 12 + (thash(tx,ty,i+250)%16);
+        cx.fillRect(sx + 4 + (thash(tx,ty,i+260)%12), wy, ww, 2);
+      }
+      // foam specks
+      cx.fillStyle='rgba(140,180,200,0.1)';
+      for(let i=0;i<2;i++){
+        const fx = sx+8+(thash(tx,ty,i+270)%24);
+        const fy = sy+4+(thash(ty,tx,i+280)%30)+Math.sin(wp+i)*2;
+        cx.fillRect(fx, fy, 2, 1);
+      }
+      break;
+    }
+
+    // ── CARPET ──
+    case 8: {
+      cx.fillStyle='#2A1218'; cx.fillRect(sx,sy,s,s);
+      cx.fillStyle='rgba(200,80,40,0.12)'; cx.fillRect(sx+5,sy+5,s-10,s-10);
+      cx.strokeStyle='rgba(200,80,40,0.2)'; cx.lineWidth=1;
+      cx.strokeRect(sx+6,sy+6,s-12,s-12);
+      // inner pattern
+      cx.fillStyle='rgba(200,80,40,0.06)';
+      cx.fillRect(sx+12,sy+12,s-24,s-24);
+      break;
+    }
+
+    // ── COUNTER ──
+    case 9: {
+      cx.fillStyle='#1E1410'; cx.fillRect(sx,sy,s,s);
+      cx.fillStyle='rgba(255,255,255,0.08)'; cx.fillRect(sx,sy,s,4);
+      // wood grain
+      cx.fillStyle='rgba(255,255,255,0.03)';
+      cx.fillRect(sx,sy+12,s,1); cx.fillRect(sx,sy+24,s,1);
+      break;
+    }
+
+    // ── VINE ──
+    case 11: {
+      cx.fillStyle='#1E2818'; cx.fillRect(sx,sy,s,s);
+      cx.fillStyle='#2E3A20';
+      const vp = tick*0.02 + tx*0.5 + ty*0.3;
+      for(let i=0;i<4;i++){
+        const vx = sx+5+i*9+Math.sin(vp+i)*2;
+        cx.fillRect(vx, sy+2+Math.sin(vp+i*0.7)*2, 2, 16);
+        cx.fillRect(vx-3, sy+8+Math.sin(vp+i)*2, 8, 2);
+      }
+      // leaf clusters
+      cx.fillStyle='#3A5028';
+      for(let i=0;i<2;i++){
+        const lx=sx+8+i*18+Math.sin(vp+i*2)*1;
+        cx.fillRect(lx, sy+4+Math.sin(vp+i*1.5)*2, 4, 3);
+      }
+      break;
+    }
+
+    // ── GATE ──
+    case 12: {
+      cx.fillStyle='#1E1208'; cx.fillRect(sx,sy,s,s);
+      // iron bars
+      cx.fillStyle='#382010';
+      for(let i=0;i<4;i++) cx.fillRect(sx+4+i*9, sy, 4, s);
+      // crossbar
+      cx.fillStyle='#2A1808'; cx.fillRect(sx, sy+16, s, 5);
+      // lock indicator
+      cx.fillStyle=P.red; cx.fillRect(sx+17, sy+17, 6, 3);
+      // top spikes
+      cx.fillStyle='#4A3418';
+      for(let i=0;i<4;i++) cx.fillRect(sx+5+i*9, sy, 2, 3);
+      break;
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // NEW TILES — STRUCTURES
+    // ══════════════════════════════════════════════════════════════════
+
+    // ── RUBBLE ──
+    case 13: {
+      cx.fillStyle='#1A1818'; cx.fillRect(sx,sy,s,s);
+      // concrete chunks
+      const chunks = [[4,8,8,6],[16,4,10,7],[6,20,7,8],[22,18,9,6],[14,14,6,5]];
+      for(let i=0;i<chunks.length;i++){
+        const c = chunks[i];
+        const shade = 0.04 + (thash(tx,ty,i+300)%4)*0.015;
+        cx.fillStyle=`rgba(180,170,160,${shade})`;
+        cx.fillRect(sx+c[0],sy+c[1],c[2],c[3]);
+        cx.fillStyle='rgba(255,255,255,0.04)';
+        cx.fillRect(sx+c[0],sy+c[1],c[2],1);
+      }
+      // dust specks
+      cx.fillStyle='rgba(160,150,140,0.08)';
+      for(let i=0;i<4;i++){
+        cx.fillRect(sx+thash(tx,ty,i+310)%36+2, sy+thash(ty,tx,i+320)%36+2, 1, 1);
+      }
+      break;
+    }
+
+    // ── FENCE ──
+    case 14: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // chain-link diamond pattern
+      cx.fillStyle='rgba(140,150,160,0.18)';
+      for(let r=0;r<5;r++) for(let c=0;c<5;c++){
+        const fx = sx + c*8 + (r%2)*4;
+        const fy = sy + r*8;
+        cx.fillRect(fx+2,fy,1,4); cx.fillRect(fx,fy+2,4,1);
+      }
+      // fence posts
+      cx.fillStyle='#3A3840';
+      cx.fillRect(sx, sy, 3, s); cx.fillRect(sx+s-3, sy, 3, s);
+      // top rail
+      cx.fillStyle='#484650';
+      cx.fillRect(sx, sy, s, 2);
+      break;
+    }
+
+    // ── CRATE ──
+    case 15: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // crate body
+      cx.fillStyle='#2E2418'; cx.fillRect(sx+4,sy+6,s-8,s-8);
+      // plank lines
+      cx.fillStyle='#261E12';
+      cx.fillRect(sx+4,sy+14,s-8,1); cx.fillRect(sx+4,sy+22,s-8,1); cx.fillRect(sx+4,sy+30,s-8,1);
+      // highlight top edge
+      cx.fillStyle='#3A3020'; cx.fillRect(sx+4,sy+6,s-8,2);
+      // cross bracing
+      cx.fillStyle='#382C1C';
+      cx.fillRect(sx+6,sy+8,2,s-12); cx.fillRect(sx+s-8,sy+8,2,s-12);
+      // shadow underneath
+      cx.fillStyle='rgba(0,0,0,0.3)'; cx.fillRect(sx+6,sy+s-3,s-12,2);
+      break;
+    }
+
+    // ── SIGN ──
+    case 16: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // post
+      cx.fillStyle='#3A3430'; cx.fillRect(sx+s/2-2, sy+14, 4, s-14);
+      // sign board
+      cx.fillStyle='#2A3828'; cx.fillRect(sx+6, sy+4, s-12, 12);
+      cx.fillStyle='#344830'; cx.fillRect(sx+6, sy+4, s-12, 2);
+      // text lines
+      cx.fillStyle='rgba(200,196,188,0.25)';
+      cx.fillRect(sx+10, sy+8, 10, 1); cx.fillRect(sx+10, sy+11, 16, 1);
+      break;
+    }
+
+    // ── ROOF ──
+    case 17: {
+      cx.fillStyle='#1C1A20'; cx.fillRect(sx,sy,s,s);
+      // drainage lines
+      cx.fillStyle='rgba(255,255,255,0.03)';
+      for(let i=0;i<3;i++){
+        cx.fillRect(sx, sy+8+i*12, s, 1);
+      }
+      // slight slope shading
+      cx.fillStyle='rgba(0,0,0,0.08)';
+      cx.fillRect(sx, sy+s-8, s, 8);
+      // vent cap detail
+      if(thash(tx,ty,400)%4===0){
+        cx.fillStyle='#2A2830'; cx.fillRect(sx+14,sy+12,12,8);
+        cx.fillStyle='#22202A'; cx.fillRect(sx+16,sy+14,8,4);
+      }
+      break;
+    }
+
+    // ── SCAFFOLD ──
+    case 18: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // vertical poles
+      cx.fillStyle='#484450';
+      cx.fillRect(sx+4,sy,3,s); cx.fillRect(sx+s-7,sy,3,s);
+      // horizontal bars
+      cx.fillStyle='#3E3A46';
+      cx.fillRect(sx+4,sy+6,s-8,2); cx.fillRect(sx+4,sy+s-8,s-8,2);
+      // diagonal brace
+      cx.fillStyle='#3A3640';
+      for(let i=0;i<s;i+=3){
+        cx.fillRect(sx+7+Math.floor(i*(s-14)/s), sy+i, 2, 2);
+      }
+      // plank
+      cx.fillStyle='#2E2418';
+      cx.fillRect(sx+6,sy+s-10,s-12,3);
+      break;
+    }
+
+    // ── BRICK_ALT ──
+    case 19: {
+      cx.fillStyle='#1A1210'; cx.fillRect(sx,sy,s,s);
+      // rougher brick pattern
+      const bh=7;
+      for(let r=0;r<6;r++){
+        const ry=sy+r*bh;
+        cx.fillStyle='rgba(140,100,70,0.06)';
+        cx.fillRect(sx,ry+bh-1,s,1);
+        const off=r%2===0?0:12;
+        cx.fillStyle='rgba(140,100,70,0.04)';
+        cx.fillRect(sx+off,ry,1,bh);
+        cx.fillRect(sx+off+20,ry,1,bh);
+      }
+      // moss/overgrowth hints
+      cx.fillStyle='rgba(60,100,40,0.12)';
+      cx.fillRect(sx+thash(tx,ty,410)%24, sy+s-6, 8, 4);
+      if(thash(tx,ty,420)%3===0){
+        cx.fillRect(sx+thash(tx,ty,430)%20+4, sy+2, 6, 3);
+      }
+      break;
+    }
+
+    // ── WINDOW ──
+    case 20: {
+      cx.fillStyle='#111015'; cx.fillRect(sx,sy,s,s);
+      // window frame
+      cx.fillStyle='#2A2530';
+      cx.fillRect(sx+6,sy+4,s-12,s-10);
+      // glass — dark with faint glow
+      const wg = 0.03 + Math.sin(tick*0.015+tx*2)*0.015;
+      cx.fillStyle=`rgba(100,140,180,${wg})`;
+      cx.fillRect(sx+8,sy+6,s-16,s-14);
+      // mullion cross
+      cx.fillStyle='#2A2530';
+      cx.fillRect(sx+s/2-1,sy+6,2,s-14);
+      cx.fillRect(sx+8,sy+s/2-2,s-16,2);
+      // sill
+      cx.fillStyle='#322E38';
+      cx.fillRect(sx+5,sy+s-6,s-10,3);
+      break;
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // NEW TILES — INDUSTRIAL
+    // ══════════════════════════════════════════════════════════════════
+
+    // ── PIPE_H ──
+    case 21: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // pipe body
+      cx.fillStyle='#3A3840'; cx.fillRect(sx,sy+14,s,12);
+      // highlight
+      cx.fillStyle='rgba(255,255,255,0.06)'; cx.fillRect(sx,sy+14,s,2);
+      // shadow
+      cx.fillStyle='rgba(0,0,0,0.2)'; cx.fillRect(sx,sy+24,s,3);
+      // joint rings
+      cx.fillStyle='#4A4850';
+      cx.fillRect(sx+8,sy+12,4,16); cx.fillRect(sx+s-12,sy+12,4,16);
+      // rust spot
+      if(thash(tx,ty,440)%3===0){
+        cx.fillStyle='rgba(160,80,40,0.12)';
+        cx.fillRect(sx+thash(tx,ty,450)%20+8,sy+16,6,4);
+      }
+      break;
+    }
+
+    // ── PIPE_V ──
+    case 22: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // pipe body
+      cx.fillStyle='#3A3840'; cx.fillRect(sx+14,sy,12,s);
+      // highlight
+      cx.fillStyle='rgba(255,255,255,0.06)'; cx.fillRect(sx+14,sy,2,s);
+      // shadow
+      cx.fillStyle='rgba(0,0,0,0.2)'; cx.fillRect(sx+24,sy,3,s);
+      // joint rings
+      cx.fillStyle='#4A4850';
+      cx.fillRect(sx+12,sy+6,16,4); cx.fillRect(sx+12,sy+s-10,16,4);
+      break;
+    }
+
+    // ── GRATE ──
+    case 23: {
+      cx.fillStyle='#0A0A0E'; cx.fillRect(sx,sy,s,s);
+      // dark void below
+      cx.fillStyle='#060608'; cx.fillRect(sx+3,sy+3,s-6,s-6);
+      // grate bars
+      cx.fillStyle='#3A3840';
+      for(let i=0;i<5;i++) cx.fillRect(sx+3,sy+4+i*8,s-6,2);
+      for(let i=0;i<5;i++) cx.fillRect(sx+4+i*8,sy+3,2,s-6);
+      // frame
+      cx.fillStyle='#484650';
+      cx.fillRect(sx,sy,s,3); cx.fillRect(sx,sy+s-3,s,3);
+      cx.fillRect(sx,sy,3,s); cx.fillRect(sx+s-3,sy,3,s);
+      break;
+    }
+
+    // ── VENT ──
+    case 24: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // vent housing
+      cx.fillStyle='#2A2830'; cx.fillRect(sx+8,sy+12,s-16,s-14);
+      cx.fillStyle='#22202A'; cx.fillRect(sx+10,sy+14,s-20,s-18);
+      // slats
+      cx.fillStyle='#343240';
+      for(let i=0;i<4;i++) cx.fillRect(sx+10,sy+15+i*5,s-20,2);
+      // steam puff — animated
+      const sp = tick*0.06;
+      const puffA = (Math.sin(sp)>0.3) ? (Math.sin(sp)-0.3)*0.14 : 0;
+      if(puffA > 0){
+        cx.fillStyle=`rgba(180,190,200,${puffA})`;
+        const py = sy + 4 - Math.sin(sp)*4;
+        cx.fillRect(sx+14, py, 4, 3);
+        cx.fillRect(sx+12, py-3, 8, 2);
+        cx.fillRect(sx+16, py-5, 4, 2);
+      }
+      break;
+    }
+
+    // ── BARREL ──
+    case 25: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // barrel body
+      cx.fillStyle='#2A2428'; cx.fillRect(sx+8,sy+6,s-16,s-8);
+      // bands
+      cx.fillStyle='#3E3A40';
+      cx.fillRect(sx+7,sy+10,s-14,2); cx.fillRect(sx+7,sy+s-8,s-14,2);
+      // highlight
+      cx.fillStyle='rgba(255,255,255,0.05)'; cx.fillRect(sx+10,sy+6,4,s-8);
+      // lid rim
+      cx.fillStyle='#343038'; cx.fillRect(sx+8,sy+4,s-16,4);
+      // shadow
+      cx.fillStyle='rgba(0,0,0,0.25)'; cx.fillRect(sx+10,sy+s-3,s-20,2);
+      break;
+    }
+
+    // ── RAIL ──
+    case 26: {
+      cx.fillStyle='#1A1918'; cx.fillRect(sx,sy,s,s);
+      // crossties
+      cx.fillStyle='#28221A';
+      for(let i=0;i<4;i++) cx.fillRect(sx+4,sy+2+i*10,s-8,4);
+      // rails
+      cx.fillStyle='#585060';
+      cx.fillRect(sx+8,sy,3,s); cx.fillRect(sx+s-11,sy,3,s);
+      // rail highlight
+      cx.fillStyle='rgba(255,255,255,0.06)';
+      cx.fillRect(sx+8,sy,1,s); cx.fillRect(sx+s-11,sy,1,s);
+      break;
+    }
+
+    // ══════════════════════════════════════════════════════════════════
+    // NEW TILES — TERRAIN
+    // ══════════════════════════════════════════════════════════════════
+
+    // ── MUD ──
+    case 27: {
+      cx.fillStyle='#1E1810'; cx.fillRect(sx,sy,s,s);
+      // wet patches
+      cx.fillStyle='#16120C';
+      for(let i=0;i<4;i++){
+        const mx=thash(tx,ty,i+500)%26, my=thash(ty,tx,i+510)%26;
+        cx.fillRect(sx+7+mx, sy+7+my, 6, 4);
+      }
+      // footprint impressions
+      if(thash(tx,ty,520)%3===0){
+        cx.fillStyle='rgba(0,0,0,0.15)';
+        const fx=thash(tx,ty,530)%20+6, fy=thash(ty,tx,540)%16+8;
+        cx.fillRect(sx+fx,sy+fy,3,5); cx.fillRect(sx+fx+6,sy+fy+4,3,5);
+      }
+      // edge
+      cx.fillStyle='rgba(0,0,0,0.1)'; cx.fillRect(sx,sy+s-1,s,1);
+      break;
+    }
+
+    // ── PUDDLE ──
+    case 28: {
+      cx.fillStyle='#1E1D22'; cx.fillRect(sx,sy,s,s);
+      // puddle shape
+      cx.fillStyle='#141E28';
+      cx.beginPath(); cx.ellipse(sx+s/2,sy+s/2,14,10,0,0,Math.PI*2); cx.fill();
+      // shimmer
+      const pp = tick*0.04;
+      cx.fillStyle=`rgba(100,140,180,${0.08+Math.sin(pp+tx)*0.04})`;
+      cx.fillRect(sx+10,sy+16+Math.sin(pp)*2,16,2);
+      cx.fillRect(sx+14,sy+22+Math.sin(pp+1)*1,8,1);
+      break;
+    }
+
+    // ── BRIDGE ──
+    case 29: {
+      cx.fillStyle='#12202E'; cx.fillRect(sx,sy,s,s);
+      // planks
+      cx.fillStyle='#2E2418';
+      for(let i=0;i<5;i++){
+        cx.fillRect(sx, sy+i*8+1, s, 6);
+      }
+      // gaps between planks
+      cx.fillStyle='#0E1A26';
+      for(let i=0;i<4;i++) cx.fillRect(sx, sy+i*8+7, s, 2);
+      // plank grain
+      cx.fillStyle='rgba(255,255,255,0.03)';
+      for(let i=0;i<5;i++){
+        cx.fillRect(sx+thash(tx,ty,i+550)%30+4, sy+i*8+2, 12, 1);
+      }
+      // side rails
+      cx.fillStyle='#3A3020';
+      cx.fillRect(sx,sy,3,s); cx.fillRect(sx+s-3,sy,3,s);
+      break;
+    }
+
+    // ── GRAVEL ──
+    case 30: {
+      cx.fillStyle='#1C1A18'; cx.fillRect(sx,sy,s,s);
+      // stones
+      for(let i=0;i<12;i++){
+        const gx=thash(tx,ty,i+600)%34+2, gy=thash(ty,tx,i+610)%34+2;
+        const gs2=1+(thash(tx,ty,i+620)%2);
+        const shade=0.06+thash(tx,ty,i+630)%4*0.02;
+        cx.fillStyle=`rgba(160,155,145,${shade})`;
+        cx.fillRect(sx+gx, sy+gy, gs2, gs2);
+      }
+      break;
+    }
+
+    // ── CLIFF ──
+    case 31: {
+      cx.fillStyle='#161210'; cx.fillRect(sx,sy,s,s);
+      // layered rock strata
+      cx.fillStyle='#1E1A16';
+      cx.fillRect(sx,sy,s,10);
+      cx.fillStyle='#221E18';
+      cx.fillRect(sx,sy+12,s,8);
+      cx.fillStyle='#1A1612';
+      cx.fillRect(sx,sy+22,s,10);
+      // rock face detail
+      cx.fillStyle='rgba(255,255,255,0.03)';
+      cx.fillRect(sx,sy,s,1); cx.fillRect(sx,sy+12,s,1); cx.fillRect(sx,sy+22,s,1);
+      // cracks
+      cx.fillStyle='rgba(0,0,0,0.2)';
+      cx.fillRect(sx+thash(tx,ty,700)%20+8, sy+4, 1, 8);
+      cx.fillRect(sx+thash(tx,ty,710)%16+12, sy+16, 1, 6);
+      break;
+    }
+
+    // ── SAND ──
+    case 32: {
+      cx.fillStyle='#2A2418'; cx.fillRect(sx,sy,s,s);
+      // wind ripples
+      cx.fillStyle='rgba(255,255,255,0.03)';
+      const sandP = tick*0.01;
+      for(let i=0;i<4;i++){
+        const ry = sy+4+i*9+Math.sin(sandP+tx*0.3+i)*1;
+        cx.fillRect(sx+2, ry, s-4, 1);
+      }
+      // grain dots
+      cx.fillStyle='rgba(200,180,140,0.06)';
+      for(let i=0;i<5;i++){
+        cx.fillRect(sx+thash(tx,ty,i+720)%36+2, sy+thash(ty,tx,i+730)%36+2, 1, 1);
+      }
+      break;
+    }
+
+    // ── FALLBACK ──
+    default: {
+      cx.fillStyle='#0A090C'; cx.fillRect(sx,sy,s,s);
+      cx.fillStyle='rgba(255,0,0,0.2)';
+      cx.fillRect(sx+2,sy+2,s-4,s-4);
+      cx.fillStyle='#c8c4bc'; cx.font='9px monospace';
+      cx.fillText('?'+tileId,sx+8,sy+24);
+    }
+  }
+}
+
+// ── BUILD CATALOG UI ────────────────────────────────────────────────
+const catalog = document.getElementById('catalog');
+const groups = {};
+for(const [name, t] of Object.entries(TILES)){
+  if(!groups[t.cat]) groups[t.cat] = [];
+  groups[t.cat].push({name, ...t});
+}
+
+const cardCanvases = [];
+
+for(const [cat, tiles] of Object.entries(groups)){
+  const grp = document.createElement('div');
+  grp.className = 'cat-group';
+  grp.innerHTML = `<div class="cat-label">${CAT_LABELS[cat]||cat} (${tiles.length})</div>`;
+  const row = document.createElement('div');
+  row.className = 'tile-row';
+
+  for(const t of tiles){
+    const card = document.createElement('div');
+    card.className = 'tile-card';
+    card.dataset.tileName = t.name;
+    card.dataset.tileId = t.id;
+    card.dataset.tileDesc = t.desc;
+
+    const cv = document.createElement('canvas');
+    cv.width = TS; cv.height = TS;
+    cv.style.width = (TS*2)+'px'; cv.style.height = (TS*2)+'px';
+    cardCanvases.push({cv, id:t.id});
+
+    const label = document.createElement('div');
+    label.className = 'tname';
+    label.textContent = t.name;
+
+    card.appendChild(cv);
+    card.appendChild(label);
+    card.addEventListener('click', ()=> selectTile(t.name, t.id, t.desc, card));
+    row.appendChild(card);
+  }
+  grp.appendChild(row);
+  catalog.appendChild(grp);
+}
+
+// ── INSPECTOR ───────────────────────────────────────────────────────
+const magCV = document.getElementById('magCV');
+const magCX = magCV.getContext('2d');
+const stripCV = document.getElementById('stripCV');
+const stripCX = stripCV.getContext('2d');
+const inspInfo = document.getElementById('inspInfo');
+const codeOut = document.getElementById('codeOut');
+
+let selId = 0, selName = '', selDesc = '';
+
+function selectTile(name, id, desc, cardEl){
+  document.querySelectorAll('.tile-card.selected').forEach(c=>c.classList.remove('selected'));
+  cardEl.classList.add('selected');
+  selId = id; selName = name; selDesc = desc;
+  selectedTile = id;
+  inspInfo.innerHTML = `<span>${name}</span> — ID ${id}<br>${desc}`;
+  codeOut.textContent = `case ${id}: // T.${name}\n  // see drawTile() switch\n  break;`;
+}
+
+// ── ANIMATION LOOP ──────────────────────────────────────────────────
+function renderLoop(){
+  const speedEl = document.getElementById('speed');
+  const speeds = [0, 1, 2, 4];
+  tick += speeds[parseInt(speedEl.value)];
+  document.getElementById('tickNum').textContent = tick;
+
+  // Update catalog cards
+  for(const {cv, id} of cardCanvases){
+    const c = cv.getContext('2d');
+    c.clearRect(0,0,TS,TS);
+    drawTile(c, 5, 5, id, 0, 0);
+  }
+
+  // Update magnified inspector
+  const zoom = parseInt(document.getElementById('zoom').value);
+  magCV.width = TS*zoom; magCV.height = TS*zoom;
+  magCV.style.width = (TS*zoom)+'px'; magCV.style.height = (TS*zoom)+'px';
+  magCX.imageSmoothingEnabled = false;
+
+  // Draw tile at 1x into offscreen, then scale up
+  const offCV = document.createElement('canvas');
+  offCV.width = TS; offCV.height = TS;
+  const offCX = offCV.getContext('2d');
+  drawTile(offCX, 5, 5, selId, 0, 0);
+  magCX.drawImage(offCV, 0, 0, TS*zoom, TS*zoom);
+
+  // Draw pixel grid overlay at high zoom
+  if(zoom >= 5){
+    magCX.strokeStyle='rgba(255,255,255,0.04)';
+    magCX.lineWidth=1;
+    for(let x=0;x<=TS;x++){
+      magCX.beginPath(); magCX.moveTo(x*zoom+0.5,0); magCX.lineTo(x*zoom+0.5,TS*zoom); magCX.stroke();
+    }
+    for(let y=0;y<=TS;y++){
+      magCX.beginPath(); magCX.moveTo(0,y*zoom+0.5); magCX.lineTo(TS*zoom,y*zoom+0.5); magCX.stroke();
+    }
+  }
+
+  // Update sample strip — 8-tile row showing tile in context
+  stripCX.clearRect(0,0,320,120);
+  // row 1: selected tile repeated
+  for(let i=0;i<8;i++) drawTile(stripCX, i, 0, selId, i*TS, 0);
+  // row 2: mixed context (road, selected, grass, selected, water, selected, wall, selected)
+  const ctx2 = [4, selId, 3, selId, 7, selId, 1, selId];
+  for(let i=0;i<8;i++) drawTile(stripCX, i, 3, ctx2[i], i*TS, TS);
+  // row 3: all different neighbors
+  const ctx3 = [0, 4, selId, selId, selId, 3, 1, 7];
+  for(let i=0;i<8;i++) drawTile(stripCX, i, 6, ctx3[i], i*TS, TS*2);
+
+  requestAnimationFrame(renderLoop);
+}
+
+// select first tile by default
+const firstCard = document.querySelector('.tile-card');
+if(firstCard) firstCard.click();
+
+renderLoop();
+</script>
+</body>
+</html>

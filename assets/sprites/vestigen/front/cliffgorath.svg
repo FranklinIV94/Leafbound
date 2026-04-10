@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2.5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="128" height="128" fill="none"/>
+
+  <!-- massive quadruped body -->
+  <ellipse cx="64" cy="76" rx="44" ry="28" fill="#3A3228"/>
+  <ellipse cx="64" cy="72" rx="40" ry="26" fill="#4A4036"/>
+  <!-- rock strata texture -->
+  <path d="M28,68 Q46,64 64,68 Q82,64 100,68" stroke="#342E24" stroke-width="1.5" fill="none" opacity="0.6"/>
+  <path d="M30,78 Q48,74 64,78 Q80,74 98,78" stroke="#342E24" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <!-- thick pillar legs: bedrock hooves -->
+  <rect x="26" y="92" width="16" height="24" rx="4" fill="#3A3228"/>
+  <rect x="86" y="92" width="16" height="24" rx="4" fill="#3A3228"/>
+  <rect x="44" y="94" width="12" height="22" rx="3" fill="#362E24"/>
+  <rect x="72" y="94" width="12" height="22" rx="3" fill="#362E24"/>
+  <!-- hooves: dark, flat -->
+  <rect x="26" y="112" width="16" height="4" rx="1" fill="#1E1A14"/>
+  <rect x="86" y="112" width="16" height="4" rx="1" fill="#1E1A14"/>
+  <rect x="44" y="112" width="12" height="4" rx="1" fill="#1E1A14"/>
+  <rect x="72" y="112" width="12" height="4" rx="1" fill="#1E1A14"/>
+  <!-- head: heavy, armored brow -->
+  <path d="M40,52 Q48,36 64,30 Q80,36 88,52 L82,60 L46,60 Z" fill="#4A4036"/>
+  <path d="M44,50 Q52,38 64,34 Q76,38 84,50" fill="#524838"/>
+  <!-- armored brow ridge -->
+  <rect x="42" y="48" width="44" height="6" rx="2" fill="#5A5044"/>
+  <!-- basalt spiral horns -->
+  <path d="M42,48 Q34,38 28,28 Q24,22 20,26 Q22,32 28,36" stroke="#5A5044" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M86,48 Q94,38 100,28 Q104,22 108,26 Q106,32 100,36" stroke="#5A5044" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <!-- horn spiral grooves -->
+  <path d="M38,44 Q32,36 28,30" stroke="#342E24" stroke-width="1" fill="none" opacity="0.5"/>
+  <path d="M90,44 Q96,36 100,30" stroke="#342E24" stroke-width="1" fill="none" opacity="0.5"/>
+  <!-- eyes: deep-set, amber -->
+  <circle cx="52" cy="46" r="4" fill="#1A1610"/>
+  <circle cx="76" cy="46" r="4" fill="#1A1610"/>
+  <circle cx="53" cy="45" r="2" fill="#C0A040"/>
+  <circle cx="77" cy="45" r="2" fill="#C0A040"/>
+  <!-- nose: flat, wide -->
+  <ellipse cx="64" cy="56" rx="6" ry="3" fill="#342E24"/>
+  <!-- ground cracks beneath -->
+  <path d="M30,118 L36,122 L28,126" stroke="#7A6A50" stroke-width="1" fill="none" opacity="0.3"/>
+  <path d="M96,118 L90,122 L98,126" stroke="#7A6A50" stroke-width="1" fill="none" opacity="0.3"/>
+  
+</svg>
